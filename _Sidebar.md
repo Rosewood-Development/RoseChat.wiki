@@ -17,7 +17,7 @@
 * **[Incompatibility](https://github.com/Rosewood-Development/RoseChat/wiki/Incompatibility)**
 * **[FAQ](https://github.com/Rosewood-Development/RoseChat/wiki/Frequently-Asked-Questions)**
 * **[Resource Packs](https://github.com/Rosewood-Development/RoseChat/wiki/Resource-Packs)**
-  * [Custom Icons & Emojis](https://github.com/Rosewood-Development/RoseChat/wiki/Custom-Items--Emojis)
+  * [Custom Icons & Emojis](https://github.com/Rosewood-Development/RoseChat/wiki/Resource-Packs#custom-icons--emojis)
 ## API Usage
 * **[Getting Started](https://github.com/Rosewood-Development/RoseChat/wiki/API-Getting-Started)**
 ## Support
