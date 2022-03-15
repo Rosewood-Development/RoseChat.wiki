@@ -5,12 +5,12 @@
 * **[Commands & Permissions](https://github.com/Rosewood-Development/RoseChat/wiki/Commands-&-Permissions)**
   * [How do I use this?](https://github.com/Rosewood-Development/RoseChat/wiki/Commands-&-Permissions#how-do-i-use-this)
 * **[Configuration Files](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files)**
-  * [config.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#config-yml)
-  * [channels.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#channels-yml)
-  * [emojis.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#emojis-yml)
-  * [placeholders.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#placeholders-yml)
-  * [replacements.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#replacements-yml)
-  * [tags.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#tags-yml)
+  * [config.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#configyml)
+  * [channels.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#channelsyml)
+  * [emojis.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#emojisyml)
+  * [replacements.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#replacementsyml)
+  * [tags.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#tagsyml)
+  * [placeholders.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#placeholdersyml)
 * **[Features](https://github.com/Rosewood-Development/RoseChat/wiki/Features)**
 * **[Compatibility](https://github.com/Rosewood-Development/RoseChat/wiki/Compatibility)**
   * [PlaceholderAPI Support](https://github.com/Rosewood-Development/RoseChat/wiki/Compatibility#PlaceholderAPI)
