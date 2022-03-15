@@ -69,3 +69,22 @@ This page contains all of the commands and permissions for RoseStacker.  Scroll 
 |                   | Allows using a specific replacement. <br/> Example Permission: `rosechat.replacement.regex-example`. | **rosechat.replacement.\<replacement\>** |
 |                   | Allows using emojis in different locations. <br/> A specific emoji permission is also required. | **rosechat.emojis.channel** <br/> **rosechat.emojis.group** <br/> **rosechat.emojis.message** <br/> **rosechat.emojis.nickname** |
 |                   | Allows using a specific emoji. <br/> Example Permission: `rosechat.emoji.rosewood`. | **rosechat.emoji.\<emoji\>** |
+
+&nbsp;
+
+## How do I use this?
+
+### Permission Usage
+To use these commands, you are required to have the permission nodes that are associated with them.  If you are /OP on your server, you are typically given all of the permissions for your plugins, so you don't have to assign them manually.
+
+If you are not someone to give OP status to all of your members (which is definitely something that most people avoid!), you will need a permissions plugin in order to assign these permissions to your members.  We suggest using [LuckPerms](https://www.spigotmc.org/resources/luckperms.28140/) to set up permissions.  It has an extensive wiki that explains everything you need to know in order to set it up.
+
+### Command Usage
+Aliases for RoseChat commands include `/rosechat` and `/rc`. You can use either of these to replace the `/rc` that appears before the command arguments that are listed above.
+The /channel command has the alias `/c` which can be used instead of `/channel`.
+The /group command has the alias `/gc` which can be used instead of `/group`.
+
+For these commands, if you ever see text within `<`brackets`>`, you will need to include them in your command arguments.  Arguments are things that you need to include in the command to make them work in the way that you want.  You will ignore the brackets themselves, but will write what you want in place of the listed argument.
+
+### Additional Help
+If something is confusing to use, please [visit our Discord server](https://discord.gg/MgUsTBK) for more help.  We can't offer support for any issues or setup for permissions plugins, but we can help you with any RoseStacker issues or questions you might have.
