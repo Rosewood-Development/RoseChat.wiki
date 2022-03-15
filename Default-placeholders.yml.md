@@ -1,0 +1,284 @@
+```yaml
+# Placeholders allow text, hover events, click events and placeholders from PlaceholderAPI.
+# These can be used in several sections within the config.yml to add more information to chat.
+# The {message} placeholder is reserved for sent messages.
+# You can set the color of a message by using the placeholder before {message}.
+# For example, the {extra} placeholder ends with '&f' this will set the message color to white.
+# These placeholders may also be used within chat if the player has permission. Example: 'rosechat.placeholders.prefix'
+# Check the wiki for more information:
+
+# RoseChat has a few placeholders that do not require PlaceholderAPI:
+# %player_name% - The player's name.
+# %player_displayname% - The player's display name.
+# %player_nickname% - The player's nickname that they created using RoseChat's /nick command.
+# If a nickname does not exist then the display name will be used, if that does not exist then the name will be used.
+# %group% - The id of the group a message is sent in.
+# %group_name% - The name of the group a message is sent in.
+# %group_owner% - The owner of the group a message is sent in.
+# %channel% - The name of the channel a message is sent in.
+# Placeholders can be prefixed with "other_" to get the viewer rather than the sender.
+# For example, %other_player_name% gets the name of the viewer.
+
+# The ID of the placeholder.
+# This defines the {prefix} placeholder.
+prefix:
+  # This defines the text that will be shown.
+  text:
+    # Each placeholder has a condition that can be used.
+    condition: "%vault_rank%"
+    # These are the options that the condition needs to hit.
+    # If the player who is sending the message has a rank of "admin", their prefix will be set to "&8[#C0FFEEAdmin&8] ".
+    # If the placeholder fails to get a result, or the placeholder is invalid then the default value will be used.
+    # If a default value doesn't exist, then nothing will happen.
+    default: "&7"
+    admin: "&8[#C0FFEEAdmin&8] #C0FFEE"
+  # This defines the hover event for this placeholder. This is optional.
+  hover:
+    condition: "%vault_rank%"
+    admin:
+      - "&cThis player administrates the server!"
+
+player:
+  text:
+    # If no condition is specified, then the default value will be used.
+    default: "%player_nickname%"
+  hover:
+    default:
+      - "&7Username: &f%player_name%"
+      - "&7Click to Message"
+  # This defines the click event for this placeholder. This is optional.
+  click:
+    default:
+      action: SUGGEST_COMMAND
+      value: "/msg %player_name% "
+
+separator:
+  text:
+    default: " &e» &f"
+
+# Placeholders used in the message format.
+message-sent-sender:
+  text:
+    default: "&8[&eYou"
+
+message-sent-arrow:
+  text:
+    default: " &6-> "
+  hover:
+    default:
+      - "&6From: &f%player_name%"
+      - "&eTo: &f%other_player_name%"
+      - "&7Click to Reply"
+  click:
+    default:
+      action: SUGGEST_COMMAND
+      value: "/r "
+
+message-sent-receiver:
+  text:
+    default: "&f%other_player_nickname%&8] "
+
+message-received-sender:
+  text:
+    default: "&8[&f%player_nickname%"
+
+message-received-arrow:
+  text:
+    default: " &6-> "
+  hover:
+    default:
+      - "&6From: &f%player_name%"
+      - "&eTo: &f%other_player_name%"
+      - "&7Click to Reply"
+  click:
+    default:
+      action: SUGGEST_COMMAND
+      value: "/r "
+
+message-received-receiver:
+  text:
+    default: "&eYou&8] "
+
+# Placeholders used in the group format.
+group-prefix:
+  text:
+    default: "&8[&b%group_name%&8] "
+  hover:
+    default:
+      - "&7Owner: &e:star: &7%group_owner%"
+      - "&7Click to Message"
+  click:
+    default:
+      action: SUGGEST_COMMAND
+      value: "/gcm %group% "
+
+group-member-prefix:
+  text:
+    condition: "%group_owner%=%player_name%"
+    default: ""
+    true: "&e:star: "
+  hover:
+    default:
+      - "&7This person owns the group chat."
+
+# Placeholders in channel formats.
+staffchat:
+  text:
+    default: "&8[&cStaff&8]"
+  hover:
+    default:
+      - "&7A chat channel that only staff members can see."
+      - "&7Command: &c/staff"
+
+channel-prefix:
+  text:
+    condition: "%channel%"
+    staff: "&8[&cStaff&8] "
+    local: "&8[&7&oLocal&8] "
+    skyblock: "&8[&aSkyblock&8] "
+  hover:
+    condition: "%channel%"
+    staff:
+      - "&7A chat channel that only staff members can see."
+      - "&7Command: &f/staff"
+    local:
+      - "&7A chat channel that only nearby players can see."
+    skyblock:
+      - "&aYou're playing Skyblock!"
+
+# Placeholders used for social spy.
+spy-prefix:
+  text:
+    default: "&6[&eSocialSpy&6] "
+
+spy-players:
+  text:
+    default: "&8[&f%player_nickname% &6-> &f%other_player_nickname%&8] "
+
+# Placeholders used for deleting messages.
+# This placeholder does not need conditions, permissions are checked internally.
+# The %id% placeholder is used for the id of the message being deleted.
+delete-message:
+  text:
+    condition: "%type%"
+    client: " &c&l✖"
+    server: " &4&l✖"
+  hover:
+    default:
+      - "&7&oClick to Delete"
+  click:
+    default:
+      action: RUN_COMMAND
+      value: "/delmsg %id%"
+
+# This placeholder is used when a message is deleted.
+# This placeholder can be removed and no message will be shown when a message is deleted.
+# This placeholder does not need conditions.
+# The %original% placeholder is used for the original message that was deleted.
+deleted-message:
+  text:
+    condition: "%type%"
+    client: ""
+    server: "&7&oMessage Deleted"
+  hover:
+    condition: "%player_has_permission_rosechat.deletemessages.see%"
+    true:
+      - "%original%"
+
+# Placeholders used for tags.
+# The %tagged% placeholder is used for the thing that was tagged.
+# The 'other_player' is the player who was tagged.
+player-tag:
+  text:
+    default: "&e@%other_player_nickname%"
+
+hashtag:
+  text:
+    default: "&9#%tagged%"
+
+money-tag:
+  text:
+    default: "&a$%tagged%"
+  hover:
+    default:
+      - "&7Click to pay &f%player_nickname% &a$%tagged%"
+  click:
+    default:
+      action: SUGGEST_COMMAND
+      value: "/pay %player_name% %tagged%"
+
+# This placeholder uses 1 character in the text.
+# This is because the tag has match-length enabled in the config.yml file.
+# This message will be repeated as many times as the amount of letters in the tag.
+spoiler-tag:
+  text:
+    default: "&0⬛"
+  hover:
+    default:
+      - "%tagged%"
+
+# This placeholder uses a different action to allow the viewer to copy a mesage.
+copy-paste:
+  text:
+    default: "%tagged%"
+  hover:
+    default:
+      - "Click to Copy"
+  click:
+    default:
+      action: COPY_TO_CLIPBOARD
+      value: "%tagged%"
+
+staff-only:
+  text:
+    default: "&c⬛"
+  hover:
+    condition: "%player_has_permission_rosechat.staffonly%"
+    default: "&cYou do not have permission to view this!"
+    true: "%tagged%"
+
+url:
+  text:
+    default: "&9&n%message%"
+  hover:
+    default:
+      - "&7Click to Open"
+  click:
+    default:
+      action: OPEN_URL
+      value: "%message%"
+
+# Discord Placeholders:
+# %user_nickname% - The user's nickname.
+# %user_name% - The user's name.
+# %user_role% - The user's role.
+# %user_color% - The user's color.
+# %user_tag% - The user's tag.
+discord-player:
+  text:
+    default: "&8[%user_color%%user_role%&8] %user_color%%user_nickname%"
+  hover:
+    default:
+      - "&f%user_name%&8#%user_tag%"
+
+# This is a unique placeholder.
+# These options will do nothing in-game, only on discord.
+discord:
+  text:
+    default: "{channel-prefix}{prefix}{player}{separator}{message}"
+
+from-discord:
+  text:
+    default: "&dDiscord &7| "
+
+discord-channel-link:
+  text:
+    default: "#856896#%channel_name%"
+  hover:
+    default:
+      - "&7Click to Open"
+  click:
+    default:
+      action: OPEN_URL
+      value: "https://discord.com/channels/%server_id%/%channel_id%"
+```
