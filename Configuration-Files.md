@@ -176,5 +176,6 @@ RoseChat has some placeholders that do not require PlaceholderAPI.
 | `%group_name%`         | If sent in a group, the name of the group a message is sent in. |
 | `%group_owner%`        | If sent in a group, the name of the owner of a group a message is sent in. |
 | `%channel%`            | If sent in a channel, the name of the channel a message is sent in. |
+
 Placeholders can also be prefixed with "other_" to get the person viewing the message, rather than the sender.
 For example, `%other_player_name%` gets the name of the viewer.
