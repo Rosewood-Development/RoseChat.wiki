@@ -1,0 +1,71 @@
+## Introduction
+This page contains all of the commands and permissions for RoseStacker.  Scroll past the table below if you want additional information on how to use these.
+
+&nbsp;
+
+| Command           | Description   | Permission Node |
+| -                 | -             | -               |
+| /**rc**           | Shows the current plugin version and the plugin author. |  |
+| /**rc help**      | Displays a list of the plugin's commands. |  |
+| /**rc reload**    | Reloads all of the plugin's files and applies any saved changes made to them. | **rosechat.reload** |
+| /**msg**          | Sends a message to another player. | **rosechat.message** |
+| /**r**            | Replies to a message sent from another player. | **rosechat.reply** |
+| /**socialspy**    | Allows a player to see private messages. | **rosechat.spy**
+|                   | Allows a player to spy on messages sent with /msg. | **rosechat.spy.message** |
+|                   | Allows a player to spy on messages sent in a channel. | **rosechat.spy.channel** |
+|                   | Allows a player to spy on messages sent in a group. | **rosechat.spy.group** |
+| /**togglemsg**    | Toggles the ability to receive messages. | **rosechat.togglemessage** |
+|                   | Allows messaging players who have disabled receiving messages. | **rosechat.togglemessage.bypass** |
+| /**togglesound**  | Toggles the ability to receive sounds when receiving a message or being tagged. | **rosechat.togglesound** |
+| /**toggleemoji**  | Toggles the ability to automatically create emojis. | **rosechat.toggleemoji** |
+| /**channel**      | Allows using chat channels.          | **rosechat.channel** |
+|                   | Allows using a specific chat channel. The permission `rosechat.channel.global` is given to all players by default. | **rosechat.channel.\<channel\>** |
+| /**\<channel\>**  | Allows using a specific chat channel. This command is defined in `channels.yml` | **rosechat.channel.\<channel\>** |
+| /**chat**         | Displays a list of admin commands for chat channels. | **rosechat.admin** |
+| /**chat mute**    | Mutes a chat channel. | **rosechat.admin.mute** |
+| /**chat clear**   | Clears a chat channel. | **rosechat.admin.clear** |
+| /**chat move**    | Moves a player to another chat channel. | **rosechat.admin.move** |
+| /**chat sudo**    | Sends a message as another player, in a chat channel. | **rosechat.admin.sudo** |
+| /**chat info**    | Displays info about a chat channel. | **rosechat.chat.info** |
+| /**chatcolor**    | Change your default chat color. | **rosechat.chatcolor** |
+| /**mute**         | Mutes a player. | **rosechat.mute** |
+|                   | Allows speaking while muted. | **rosechat.mute.bypass** |
+| /**group**        | Displays a list of group chat commands. | **rosechat.group** |
+| /**group create** | Creates a new group chat. | **rosechat.group.create** |
+| /**group disband**| Deletes a group chat. | **rosechat.group.disband** |
+| /**group invite** | Invites a player to your group chat. | **rosechat.group.invite** |
+| /**group kick**   | Kicks a player from your group chat. | **rosechat.group.kick** |
+| /**group accept** | Accepts a group invite. | **rosechat.group.accept** |
+| /**group deny**   | Denies a group invite. | **rosechat.group.deny** |
+| /**group leave**  | Leaves a group chat. | **rosechat.group.leave** |
+| /**group members**| Displays the members in the group chat. | **rosechat.group.members** |
+| /**group info**   | Displays info about a group chat. | **rosechat.group.info** |
+|                   | Allows managing groups that you do not own. <br/> For example, using `/group disband <group>` to delete a group that you do not own. | **rosechat.group.admin** |
+| /**gmsg**         | Sends a message in a group chat. | **rosechat.group.message** |
+| /**nickname**     | Change your own, or another players, nickname. | **rosechat.nickname** |
+|                   | Allows changing another player's nickname. | **rosechat.nickname.others** |
+| /**ignore**       | Ignores messages from another player. | **rosechat.ignore** |
+|                   | Allows players to delete messages. | **rosechat.deletemessages** |
+|                   | Allows players to delete messages sent from the server to the player. <br/> For example, `<player> has joined the server`. | **rosechat.deletemessages.client** |
+|                   | Allows players to delete their own messages. | **rosechat.deletemessages.self** |
+|                   | Allows players to delete other player's messages. | **rosechat.deletemessages.others** |
+|                   | Allows players to see deleted messages. <br/> It is required to have a format that displays the deleted message for this to work. | **rosechat.deletemessages.see** |
+|                   | Allows using color codes in different places. | **rosechat.color.channel** <br/> **rosechat.color.chatcolor** <br/> **rosechat.color.group** <br/> **rosechat.color.message** <br/> **rosechat.color.nickname** |
+|                   | Allows using formatting codes in different places. | **rosechat.format.channel** <br/> **rosechat.format.chatcolor** <br/> **rosechat.format.group** <br/> **rosechat.format.message** <br/> **rosechat.format.nickname** |
+|                   | Allows using discord markdown in different places. | **rosechat.discord.channel** <br/> **rosechat.discord.chatcolor** <br/> **rosechat.discord.group** <br/> **rosechat.discord.message** <br/> **rosechat.discord.nickname** |
+|                   | Allows using &k (magic) in different places. | **rosechat.magic.channel** <br/> **rosechat.magic.chatcolor** <br/> **rosechat.magic.group** <br/> **rosechat.magic.message** <br/> **rosechat.magic.nickname** |
+|                   | Allows using hex color in different places. | **rosechat.hex.channel** <br/> **rosechat.hex.chatcolor** <br/> **rosechat.hex.group** <br/> **rosechat.hex.message** <br/> **rosechat.hex.nickname** |
+|                   | Allows using gradient formatting in different locations. | **rosechat.gradient.channel** <br/> **rosechat.gradient.chatcolor** <br/> **rosechat.gradient.group** <br/> **rosechat.gradient.message** <br/> **rosechat.gradient.nickname** |
+|                   | Allows using rainbow formatting in different places. | **rosechat.rainbow.channel** <br/> **rosechat.rainbow.chatcolor** <br/> **rosechat.rainbow.group** <br/> **rosechat.rainbow.message** <br/> **rosechat.rainbow.nickname** |
+|                   | Allows bypassing the spam filter in different locations. | **rosechat.spam.channel** <br/> **rosechat.spam.group** <br/> **rosechat.spam.message** |
+|                   | Allows bypassing the language filter in different locations. | **rosechat.language.channel** <br/> **rosechat.language.group** <br/> **rosechat.language.message** <br/> **rosechat.language.nickname** |
+|                   | Allows bypassing the caps filter in different locations. | **rosechat.caps.channel** <br/> **rosechat.caps.group** <br/> **rosechat.caps.message** <br/> **rosechat.caps.nickname** |
+|                   | Allows bypassing the URL filter in different locations. | **rosechat.links.channel** <br/> **rosechat.links.group** <br/> **rosechat.links.message** <br/> **rosechat.links.nickname** |
+|                   | Allows using placeholders in different locations. <br/> A specific placeholder permission is also required. | **rosechat.placeholders.channel** <br/> **rosechat.placeholders.group** <br/> **rosechat.placeholders.message** <br/> **rosechat.placeholders.nickname** |
+|                   | Allows using a specific placeholder. <br/> Example Permissions for PlaceholderAPI: `rosechat.placeholders.player.name` for `%player_name%` or `rosechat.placeholders.server.maxplayers` for `%server_max_players%`. <br/> Example Permission for RoseChat Placeholders: `rosechat.placeholders.rosechat.player` for `{player}`. | **rosechat.placeholder.\<placeholder\>** |
+|                   | Allows using tags in different locations. <br/> A specific tag permission is also required. | **rosechat.tags.channel** <br/> **rosechat.tags.group** <br/> **rosechat.tags.message** <br/> **rosechat.tags.nickname** |
+|                   | Allows using a specific tag. <br/> Example Permission: `rosechat.tag.player`. | **rosechat.tag.\<tag\>** |
+|                   | Allows using replacements in different locations. <br/> A specific replacement permission is also required. | **rosechat.replacements.channel** <br/> **rosechat.replacements.group** <br/> **rosechat.replacements.message** <br/> **rosechat.replacements.nickname** |
+|                   | Allows using a specific replacement. <br/> Example Permission: `rosechat.replacement.regex-example`. | **rosechat.replacement.\<replacement\>** |
+|                   | Allows using emojis in different locations. <br/> A specific emoji permission is also required. | **rosechat.emojis.channel** <br/> **rosechat.emojis.group** <br/> **rosechat.emojis.message** <br/> **rosechat.emojis.nickname** |
+|                   | Allows using a specific emoji. <br/> Example Permission: `rosechat.emoji.rosewood`. | **rosechat.emoji.\<emoji\>** |
