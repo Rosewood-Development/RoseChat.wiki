@@ -75,3 +75,12 @@ After adding `{prefix}` to a format, this will display the emoji wherever you de
 
 
 ### Shaders
+This, is an example of a shader:
+
+![Fancy Shader](https://user-images.githubusercontent.com/46502463/158444719-18a9d46e-259e-427a-9426-3a5d8ef3c0aa.gif)
+
+#### In RoseChat
+Shaders are currently not supported, but will be in the future. As of now, colours can be used to display shaders when using a resource pack.
+
+#### Custom Shaders
+Custom shaders are a _very_ complex topic, and requires knowledge of GLSL shaders. 
