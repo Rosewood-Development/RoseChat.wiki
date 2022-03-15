@@ -1,0 +1,21 @@
+## General
+* **[Home](https://github.com/Rosewood-Development/RoseChat/wiki)**
+* **[Installation](https://github.com/Rosewood-Development/RoseChat/wiki#download--installation)**
+  * [Dependencies](https://github.com/Rosewood-Development/RoseChat/wiki#dependencies)
+* **[Commands & Permissions](https://github.com/Rosewood-Development/RoseChat/wiki/Commands-&-Permissions)**
+  * [How do I use this?](https://github.com/Rosewood-Development/RoseChat/wiki/Commands-&-Permissions#how-do-i-use-this)
+* **[Configuration Files](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files)**
+  * [config.yml](https://github.com/Rosewood-Development/RoseChat/wiki/config-yml)
+  * [channels.yml](https://github.com/Rosewood-Development/RoseChat/wiki/channels-yml)
+  * [emojis.yml](https://github.com/Rosewood-Development/RoseChat/wiki/emojis-yml)
+  * [placeholders.yml](https://github.com/Rosewood-Development/RoseChat/wiki/placeholders-yml)
+  * [replacements.yml](https://github.com/Rosewood-Development/RoseChat/wiki/replacements-yml)
+  * [tags.yml](https://github.com/Rosewood-Development/RoseChat/wiki/tags-yml)
+* **[Features](https://github.com/Rosewood-Development/RoseChat/wiki/Features)**
+* **[Compatibility](https://github.com/Rosewood-Development/RoseChat/wiki/Compatibility)**
+* **[Incompatibility](https://github.com/Rosewood-Development/RoseChat/wiki/Incompatibility)**
+* **[FAQ](https://github.com/Rosewood-Development/RoseChat/wiki/Frequently-Asked-Questions)**
+## API Usage
+* **[Getting Started](https://github.com/Rosewood-Development/RoseChat/wiki/API-Getting-Started)**
+## Support
+**[Join our Discord Server!](https://discord.gg/MgUsTBK)**
