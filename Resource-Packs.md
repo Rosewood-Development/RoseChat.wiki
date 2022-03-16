@@ -84,3 +84,4 @@ Shaders are currently not supported, but will be in the future. As of now, colou
 
 #### Custom Shaders
 Custom shaders are a _very_ complex topic, and requires knowledge of GLSL shaders. 
+There's not much information related to text shaders, but [this guide](https://github.com/Vekhove/Minecraft-Text-Shaders/wiki), created by our developer Lilac, may help you create text shaders.
