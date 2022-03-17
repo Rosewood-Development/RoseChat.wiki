@@ -15,6 +15,8 @@
   * [Chat Features](https://github.com/Rosewood-Development/RoseChat/wiki/Features#chat-features)
   * [Chat Channels](https://github.com/Rosewood-Development/RoseChat/wiki/Features#chat-channels)
   * [Group Chats](https://github.com/Rosewood-Development/RoseChat/wiki/Features#group-chats)
+  * [Deleting Messages](https://github.com/Rosewood-Development/RoseChat/wiki/Features#deleting-messages)
+  * [DiscordSRV Support](https://github.com/Rosewood-Development/RoseChat/wiki/Features#discordsrv-support)
 * **[Compatibility](https://github.com/Rosewood-Development/RoseChat/wiki/Compatibility)**
   * [PlaceholderAPI Support](https://github.com/Rosewood-Development/RoseChat/wiki/PlaceholderAPI-Support)
 * **[Incompatibility](https://github.com/Rosewood-Development/RoseChat/wiki/Incompatibility)**
