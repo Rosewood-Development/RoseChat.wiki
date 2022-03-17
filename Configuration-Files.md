@@ -39,13 +39,13 @@ The channels file is used to define your own custom chat channels that can be us
 | `radius`    | The radius defines the distance that chat messages can be read from. If two players are over `radius` blocks away from each other, they will not be able to read the others' message. | `radius: 200` |
 | `world`     | The world that the player has to be in to send and receive messages. | `world: skyblock`
 | `auto-join` | If this is enabled, and combined with a `world` setting, when a player enters the world they will also join the channel. | `auto-join: true`
-| `visible-anywhere` | If this is enabled, players in this channel will be able to see the message while they're using another channel. | `visible-anywhere: true`
+| `visible-anywhere` | If this is enabled, players in this channel will be able to see the messages while they're using another channel. | `visible-anywhere: true`
 | `joinable` | If this is enabled, the channel can be joined with a command. Disable this to stop players using a command to join. <br/> This can be combined with `visible-anywhere` and `world` to only allow players to talk in the channel with a command, or when in a specific world. <br/> This is enabled by default. | `joinable: false` |
 | `discord` | The DiscordSRV channel that messages can be sent and received from. <br/> This needs to match a channel defined in DiscordSRV's config file. <br/>Requires [DiscordSRV](https://www.spigotmc.org/resources/discordsrv.18494/) installed. | `discord: global` |
 | `servers` | This allows messages to be sent to the listed servers. <br/> This needs to match a server defined in bungeecord.yml. <br/> Requires BungeeCord. | `servers:`<br/>`  - skyblock` |
 
 ## emojis.yml
-The emojis file is used to define custom emojis. With a (Resource Pack)[https://github.com/Rosewood-Development/RoseChat/wiki/Resource-Packs] these can include custom images. This file is different to `replacements.yml` as it has a `font` option, which allows resource packs to handle what the emojis look like.
+The emojis file is used to define custom emojis. With a [Resource Pack](https://github.com/Rosewood-Development/RoseChat/wiki/Resource-Packs) these can include custom images. This file is different to `replacements.yml` as it has a `font` option, which allows resource packs to handle what the emojis look like.
 
 ### Emoji Options
 | Option        | Description | Example |
@@ -71,11 +71,11 @@ The tags file can be used to create tags, these can tag specific players or add 
 ### Tag Options
 | Option        | Description | Example |
 | -             | -           | -       |
-| `prefix`      | The prefix used to start the tag. <br/>This means that the player will need to use this to start the tag, for example in the player tag, @Player is used to tag players. `@` is the prefix. <br/> This is required. | `prefix: '@' |
-| `suffix`      | This suffix is used to end the tag. This means that the player will need to use this to end the tag. For example, in the spoiler tag, <spoiler>message</spoiler>, `</spoiler>` is the suffix. | `suffix: </spoiler>` |
+| `prefix`      | The prefix used to start the tag. <br/>This means that the player will need to use this to start the tag, for example, in the player tag, @Player is used to tag players. `@` is the prefix. <br/> This is required. | `prefix: '@'` |
+| `suffix`      | This suffix is used to end the tag. This means that the player will need to use this to end the tag. For example, in the spoiler tag, \<spoiler\>message\</spoiler\>, `</spoiler>` is the suffix. | `suffix: </spoiler>` |
 | `tag-online-players` | If enabled, this will allow the tag to target players and replace names with nicknames. | `tag-online-players: true` |
 | `match-length`| If enabled, this allows the replacement to be the same length as the message sent. <br/>This is useful as it can replace a 3 letter long word with 3 of the same character. | `match-length: true` |
-| `sound`       | The sound that will be sent to the player who receives the tag. <br/>`match-length` must be enabled. <br/>Valid sounds can be viewed [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html). | `sound: BLOCK_NOTE_BLOCK_PLING`
+| `sound`       | The sound that will be sent to the player who receives the tag. <br/>`tag-online-players` must be enabled. <br/>Valid sounds can be viewed [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html). | `sound: BLOCK_NOTE_BLOCK_PLING`
 | `format`      | This is used the same as formats described earlier. The tag is replaced with this format. <br/>This is required. | `format: {player-tag}` |
 
 ## placeholders.yml
@@ -97,10 +97,10 @@ player:
       action: SUGGEST_COMMAND
       value: "/msg %player_name% "
 ```
-The `text` section tells the placeholder that text must be shown. This is required.
-`default` is required if no condition (explained below) is defined.
-The `hover` section tells the placeholder that a hover event should be shown. This is when a player hovers over the message. As hover events can have multiple lines, this is a list. This section is optional.
-The `click` section tells the placeholder that a click event should be shown. This is when a player clicks the message. Click events have [actions](https://javadoc.io/doc/net.md-5/bungeecord-chat/latest/net/md_5/bungee/api/chat/ClickEvent.Action.html) that define what they do, and values which define what the content of the action. In this example, the `value` will be shown in the player's text box when they click the message.
+The `text` section tells the placeholder that text must be shown. This is required.<br/>
+`default` is required if no condition (explained below) is defined.<br/>
+The `hover` section tells the placeholder that a hover event should be shown. This is when a player hovers over the message. As hover events can have multiple lines, this is a list. This section is optional.<br/>
+The `click` section tells the placeholder that a click event should be shown. This is when a player clicks the message. Click events have [actions](https://javadoc.io/doc/net.md-5/bungeecord-chat/latest/net/md_5/bungee/api/chat/ClickEvent.Action.html) that define what they do, and values which define what the content of the action is. In this example, the `value` will be shown in the player's text box when they click the message.
 
 ### Conditional Placeholders
 Placeholders can also have conditions. These bring futher customizability to them. Conditions are exactly what they sound like, a condition must be hit for a placeholder to be shown. However, in RoseChat you can also show something if a condition is not met.
@@ -116,10 +116,10 @@ prefix:
     admin:
       - "&cThis player administrates the server!"
 ```
-This works similarly to the previous example, but using conditions to drive what is shown. In this instance the placeholder `%vault_rank%`, provides by PlaceholderAPI, is the condition. If the rank is `admin`, then the admin prefix will be shown and when hovered, the admin hover event will be shown. This works the same for click events.
+This works similarly to the previous example, but using conditions to drive what is shown. In this instance the placeholder `%vault_rank%` is the condition. If the rank is `admin`, then the admin prefix will be shown and when hovered, the admin hover event will be shown. This works the same for click events.
 
 ### Conditions
-Conditions can work in a variety of ways. This is an example of how conditions are formatted in RoseChat.
+Conditions can work in a variety of ways. These are an examples of how conditions are formatted in RoseChat.<br/>
 Conditions can have operations in them, for example:
 
 | Condition | Definition | Example | Meaning |
@@ -149,7 +149,7 @@ If a condition returns a number, this format can be used:
     value: 500
     more: "&eYou're rich!"
     equal: "&fYou've got exactly 500 points!"
-    less: "&7You should earn more money..."
+    less: "&7You should earn more points..."
 ```
 If the condition (the amount of points that the player has) is more than the value, then `more` will be used. If the condition is the same as the value, then `equal` will be used. If the condition is less than the value, then `less` will be used.
 You do not need `more`, `equal` and `less` if you do not plan on using them, having a `default` value can work if you only need one.
@@ -171,7 +171,7 @@ RoseChat has some placeholders that do not require PlaceholderAPI.
 | -                      | -                                   |
 | `%player_name%`        | The name of the player who sent the message. |
 | `%player_displayname%` | The display name of the player who sent the message. |
-| `%player_nickname`     | The nickname (from using /nick) of the player who sent the message. <br/>If a player does not have a nickname, then the display name will be used.<br/>If the player does not have a display name, then the name will be used. |
+| `%player_nickname%`     | The nickname (from using /nick) of the player who sent the message. <br/>If a player does not have a nickname, then the display name will be used.<br/>If the player does not have a display name, then the name will be used. |
 | `%group%`              | If sent in a group, the ID of the group a message is sent in. |
 | `%group_name%`         | If sent in a group, the name of the group a message is sent in. |
 | `%group_owner%`        | If sent in a group, the name of the owner of a group a message is sent in. |
