@@ -25,5 +25,7 @@
   * [Custom Icons & Emojis](https://github.com/Rosewood-Development/RoseChat/wiki/Resource-Packs#custom-icons--emojis)
 ## API Usage
 * **[Getting Started](https://github.com/Rosewood-Development/RoseChat/wiki/API-Getting-Started)**
+  * [Events](https://github.com/Rosewood-Development/RoseChat/wiki/API-Events)
+  * [Parsing Messages](https://github.com/Rosewood-Development/RoseChat/wiki/API-Parsing-Messages)
 ## Support
 **[Join our Discord Server!](https://discord.gg/MgUsTBK)**
