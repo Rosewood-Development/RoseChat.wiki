@@ -100,7 +100,7 @@ player:
 The `text` section tells the placeholder that text must be shown. This is required.
 `default` is required if no condition (explained below) is defined.
 The `hover` section tells the placeholder that a hover event should be shown. This is when a player hovers over the message. As hover events can have multiple lines, this is a list. This section is optional.
-The `click` section tells the placeholder that a click event should be shown. This is when a player clicks the message. Click events have (actions)[https://javadoc.io/doc/net.md-5/bungeecord-chat/latest/net/md_5/bungee/api/chat/ClickEvent.Action.html] that define what they do, and values which define what the content of the action. In this example, the `value` will be shown in the player's text box when they click the message.
+The `click` section tells the placeholder that a click event should be shown. This is when a player clicks the message. Click events have [actions](https://javadoc.io/doc/net.md-5/bungeecord-chat/latest/net/md_5/bungee/api/chat/ClickEvent.Action.html) that define what they do, and values which define what the content of the action. In this example, the `value` will be shown in the player's text box when they click the message.
 
 ### Conditional Placeholders
 Placeholders can also have conditions. These bring futher customizability to them. Conditions are exactly what they sound like, a condition must be hit for a placeholder to be shown. However, in RoseChat you can also show something if a condition is not met.
