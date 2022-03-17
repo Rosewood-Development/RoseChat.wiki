@@ -1,5 +1,5 @@
 ## Introduction
-This page contains all of the commands and permissions for RoseStacker.  Scroll past the table below if you want additional information on how to use these.
+This page contains all of the commands and permissions for RoseChat.  Scroll past the table below if you want additional information on how to use these.
 
 &nbsp;
 
@@ -17,10 +17,10 @@ This page contains all of the commands and permissions for RoseStacker.  Scroll 
 | /**togglemsg**    | Toggles the ability to receive messages. | **rosechat.togglemessage** |
 |                   | Allows messaging players who have disabled receiving messages. | **rosechat.togglemessage.bypass** |
 | /**togglesound**  | Toggles the ability to receive sounds when receiving a message or being tagged. | **rosechat.togglesound** |
-| /**toggleemoji**  | Toggles the ability to automatically create emojis. | **rosechat.toggleemoji** |
-| /**channel**      | Allows using chat channels.          | **rosechat.channel** |
+| /**toggleemoji**  | Toggles the ability to automatically format emojis. | **rosechat.toggleemoji** |
+| /**channel**      | Joins or sends a message in a chat channel.         | **rosechat.channel** |
 |                   | Allows using a specific chat channel. The permission `rosechat.channel.global` is given to all players by default. | **rosechat.channel.\<channel\>** |
-| /**\<channel\>**  | Allows using a specific chat channel. This command is defined in `channels.yml` | **rosechat.channel.\<channel\>** |
+| /**\<channel\>**  | An alias for /channel \<channel\>. This command is defined in `channels.yml` | **rosechat.channel.\<channel\>** |
 | /**chat**         | Displays a list of admin commands for chat channels. | **rosechat.admin** |
 | /**chat mute**    | Mutes a chat channel. | **rosechat.admin.mute** |
 | /**chat clear**   | Clears a chat channel. | **rosechat.admin.clear** |
@@ -29,7 +29,7 @@ This page contains all of the commands and permissions for RoseStacker.  Scroll 
 | /**chat info**    | Displays info about a chat channel. | **rosechat.chat.info** |
 | /**chatcolor**    | Change your default chat color. | **rosechat.chatcolor** |
 | /**mute**         | Mutes a player. | **rosechat.mute** |
-|                   | Allows speaking while muted. | **rosechat.mute.bypass** |
+|                   | Stops the player from being able to be muted. | **rosechat.mute.bypass** |
 | /**group**        | Displays a list of group chat commands. | **rosechat.group** |
 | /**group create** | Creates a new group chat. | **rosechat.group.create** |
 | /**group disband**| Deletes a group chat. | **rosechat.group.disband** |
