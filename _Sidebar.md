@@ -12,6 +12,9 @@
   * [tags.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#tagsyml)
   * [placeholders.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#placeholdersyml)
 * **[Features](https://github.com/Rosewood-Development/RoseChat/wiki/Features)**
+  * [Chat Features](https://github.com/Rosewood-Development/RoseChat/wiki/Features#chat-features))
+  * [Chat Channels](https://github.com/Rosewood-Development/RoseChat/wiki/Features#chat-channels)
+  * [Group Chats](https://github.com/Rosewood-Development/RoseChat/wiki/Features#group-chats)
 * **[Compatibility](https://github.com/Rosewood-Development/RoseChat/wiki/Compatibility)**
   * [PlaceholderAPI Support](https://github.com/Rosewood-Development/RoseChat/wiki/PlaceholderAPI-Support)
 * **[Incompatibility](https://github.com/Rosewood-Development/RoseChat/wiki/Incompatibility)**
