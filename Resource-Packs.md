@@ -85,3 +85,22 @@ Shaders are currently not supported, but will be in the future. As of now, colou
 #### Custom Shaders
 Custom shaders are a _very_ complex topic, which requires knowledge of GLSL shaders. 
 There's not much information related to text shaders, but [this guide](https://github.com/Vekhove/Minecraft-Text-Shaders/wiki) may help you create them.
+
+Once you have shaders, displaying them in chat is simple.
+You will need to create a custom [tag](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#tagsyml), similar to this:
+```yaml
+bounce:
+  prefix: '<bounce>'
+  suffix: '</bounce>'
+  format: '{bounce}'
+```
+As this uses a format, a custom [placeholder](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#placeholdersyml) is also needed, similar to this:
+```yaml
+bounce:
+  text:
+    default: "#FFFFFC%tagged%"
+```
+Simply replace the word 'bounce' with the name of your effect, and replace the hex color with the color needed to use your effect.
+Now, shaders should work in your chat! Players will need the [permission](https://github.com/Rosewood-Development/RoseChat/wiki/Commands-&-Permissions) `rosechat.tag.bounce` and `rosechat.tags.<location>` to use it.<br/>
+![Bouncing Text](https://user-images.githubusercontent.com/46502463/158844174-5416ac64-f108-4e88-8f1d-538a2699bdd5.gif)
+
