@@ -5,7 +5,7 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 
 | Command           | Description   | Permission Node |
 | -                 | -             | -               |
-| /**rc**           | Shows the current plugin version and the plugin author. |  |
+| /**rc**           | Shows the current plugin version and the plugin author. The permission for the base command is given by default and can only be revoked. | **rosechat.basecommand** |
 | /**rc help**      | Displays a list of the plugin's commands. |  |
 | /**rc reload**    | Reloads all of the plugin's files and applies any saved changes made to them. | **rosechat.reload** |
 | /**msg**          | Sends a message to another player. | **rosechat.message** |
