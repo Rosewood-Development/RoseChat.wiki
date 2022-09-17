@@ -9,12 +9,12 @@ One section that is particularly useful is the `chat-formats` section:
 chat-formats:
 
   # The format of a /message sent to another player.
-  # Default: {message-sent-sender}{message-sent-arrow}{message-sent-receiver}{message}
-  message-sent: '{message-sent-sender}{message-sent-arrow}{message-sent-receiver}{message}'
+  # Default: {message-sent}{message}
+  message-sent: '{message-sent}{message}'
 
   # The format of a /message received from another player.
-  # Default: {message-received-sender}{message-received-arrow}{message-received-receiver}{message}
-  message-received: '{message-received-sender}{message-received-arrow}{message-received-receiver}{message}'
+  # Default: {message-received}{message}
+  message-received: '{message-received}{message}'
 
   # The format of a spied /message.
   # Default: {spy-prefix}{spy-players}{message}
@@ -164,6 +164,34 @@ If a condition returns true or false (or yes or no in PlaceholderAPI), this form
     false: ""
 ```
 If the condition is true, the `true` value will be used. If the condition is false, the `false` value can be used. If, for any reason, the placeholder cannot be parsed, then `default` will be used. It may be easier to only include `default` and `true` if both `default` and `false` are the same.
+
+Boolean conditions can also be OR'd. This means, you can check if one condition OR another condition is true, for example:
+```yaml
+  text:
+    condition: "%player_ping%<20||%playerpoints_points%>500"
+    true: "&bCool "
+```
+In this condition, if the player has less than 20 ping or they have more than 500 points, then the prefix `&bCool ` is applied.
+
+#### Multiple Conditions
+If you want to use multiple conditions at once, a comma can be used like this:
+```yaml
+  text:
+    condition: "%vault_rank%,%player_biome%"
+    default,default: "&7Default "
+    default,beach: "&6Sandy "
+    admin,beach: "&6Sandy &cAdmin "
+    
+```
+If the player is `default`, or has a rank not listed, then the first condition will return `default`. After this, the second condition is checked, if they are in a biome that is not listed, the second condition will also return `default`, causing the prefix to be `&7Default `.
+However, if the player is in a beach, then the prefix will be `&6Sandy `. If the player is an admin, and in a beach, their prefix will be `&6Sandy &cAdmin `. 
+
+Multiple conditions can also work with boolean conditions, for example:
+```yaml
+  text:
+    condition: "%vault_rank%,%playerpoints_points>500"
+    admin,true: "&aA Rich Admin "
+```
 
 ### Default Placeholders
 RoseChat has some placeholders that do not require PlaceholderAPI.
