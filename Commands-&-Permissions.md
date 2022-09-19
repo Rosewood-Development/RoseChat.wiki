@@ -45,7 +45,7 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 | /**nickname**     | Change your own, or another players, nickname. | **rosechat.nickname** |
 |                   | Allows changing another player's nickname. | **rosechat.nickname.others** |
 | /**ignore**       | Ignores messages from another player. | **rosechat.ignore** |
-|                   | Allows players to delete messages. | **rosechat.deletemessages** |
+|                   | Required for players to click the delete message button. | **rosechat.deletemessage** |
 |                   | Allows players to delete messages sent from the server to the player. <br/> For example, `<player> has joined the server`. | **rosechat.deletemessages.client** |
 |                   | Allows players to delete their own messages. | **rosechat.deletemessages.self** |
 |                   | Allows players to delete other player's messages. | **rosechat.deletemessages.others** |
