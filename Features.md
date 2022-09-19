@@ -81,5 +81,6 @@
 * Fully convert Minecraft messages to Discord messages - including emojis, channel links and tags
 * Send message embeds to Discord to add extra content to messages
 * Delete Discord messages from within Minecraft **Requires ProtocolLib**
+* Edit Discord message and have them update in Minecraft **Requires ProtocolLib**
 
 
