@@ -193,6 +193,41 @@ Multiple conditions can also work with boolean conditions, for example:
     admin,true: "&aA Rich Admin "
 ```
 
+### Discord Embeds
+When using DiscordSRV, an embed can be used to display messages. By default, just a simple message is used.
+In order to use embeds, these options are used in the placeholder:
+```yaml
+discord:
+  # The URL that is used for the title of the embed, this can be clicked on.
+  url:
+    default: "https://www.example.com"
+  # The title of the embed. In this instance, the player's name.
+  title: 
+    default: "%player_displayname%"
+  # The description of the embed. This is used to display the message.
+  description:
+    default:  "{message}"
+  # Whether or not a timestamp should be shown.
+  timestamp:
+    default: true
+  # The colour of the embed, this needs to be an integer and not a hex colour.
+  color: 
+    default: 12648430
+  # The image displayed along with the embed, this link gets the player's head.
+  thumbnail:
+    default: "https://cravatar.eu/helmavatar/%player_name%/32.png"
+  # The size of the thumbnail.
+  thumbnail-width:
+    default: 32
+  thumbnail-height:
+    default: 32
+```
+These are all the options used for a discord embed. One setting, either `title` or `description` must include the `{message}` placeholder, so that the message can be shown.
+These options create this: <br/>
+![image](https://user-images.githubusercontent.com/46502463/192036368-55ec5548-7866-4281-aef6-608eb79d724e.png)
+
+
+
 ### Default Placeholders
 RoseChat has some placeholders that do not require PlaceholderAPI.
 | Placeholder            | Definition                          |
