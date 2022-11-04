@@ -12,7 +12,7 @@
 ![Hex Colors](https://user-images.githubusercontent.com/46502463/158832635-8b7b66d5-b3dd-44e8-8a60-fcc9b19d8864.png)
   * Rainbow Color Formatting - Format: `<r>Text` or `<r:0.5>Text` for saturation<br/>
 ![Rainbow Color Formatting](https://user-images.githubusercontent.com/46502463/158832791-f15ce52a-63c3-4a23-8b53-9fe2085a4cff.png)
-  * Gradient Color Formatting - Format: `<g:#000000:#FFFFFF>`<br/>
+  * Gradient Color Formatting - Format: `<g:#000000:#FFFFFF>Text`<br/>
 ![Gradient Color Formatting](https://user-images.githubusercontent.com/46502463/158832897-2cb12970-c1a3-4732-a12e-4f722d53c044.png)
 * Placeholders in chat with permission checking
   * Supports PlaceholderAPI<br/>
@@ -30,7 +30,7 @@
 * Moderation Tools
   * Spam filter with configurable sensitivity and messages<br/>
 ![Spam Filter](https://user-images.githubusercontent.com/46502463/158839526-0c12cc2c-acad-4bac-8b86-a338800de7fd.png)
-  * Language filter with configurable words, sensitivity and messages<br/>
+  * Language filter with configurable words, sensitivity, and messages<br/>
 ![Language Filter](https://user-images.githubusercontent.com/46502463/158839769-67c49b00-2573-40d7-a284-6139bf454dbe.png)
   * Capital letters filter with configurable settings and messages<br/>
 ![Caps Filter](https://user-images.githubusercontent.com/46502463/158839922-3d21035d-1f93-48c8-8d87-dfeaa2ec5547.png)
@@ -45,15 +45,15 @@
 * Core Shader Support **Coming Soon**
   * Support for using a resource pack to add core shaders, then display them in chat or in RoseChat placeholders<br/>
 ![Core Shaders](https://user-images.githubusercontent.com/46502463/158843105-0f6a9b4c-c38f-4cc6-abf3-c0c814d40a67.gif)
-* All this is also available in nicknames, channels, group chats and private messages with permissions for everything!
+* All this is also available in nicknames, channels, group chats, and private messages with permissions for everything!
 
 ### Chat Channels
 * [Many Configuration Options](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#channelsyml)
 * Send messages in Discord channels with [DiscordSRV](https://www.spigotmc.org/resources/discordsrv.18494/)
 * Send messages across BungeeCord servers
 * Create staff-only or donator-only channels by giving players a permission
-* Create [custom formats](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#placeholdersyml) with placeholder support, hover events, chat events and more
-* Includes admin commands to manage channels, such as muting, clearing, moving players or sudo-ing them
+* Create [custom formats](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#placeholdersyml) with placeholder support, hover events, chat events, and more
+* Includes admin commands to manage channels, such as muting, clearing, moving players, or sudo-ing them
 * Create a command alias, like /staff, to make chatting easier
 
 ### Group Chats
@@ -67,7 +67,7 @@
 * Players can delete messages in chat
   * Delete server messages
   * Delete your own messages
-  * Delete message sent by other players
+  * Delete messages sent by other players
   * See deleted messages<br/>
 
 ![Delete Messages](https://user-images.githubusercontent.com/46502463/158849317-d841d93e-0993-408f-993a-681dee5d9bd8.png)
@@ -77,8 +77,8 @@
 * **Requires DiscordSRV**
 * Fully format Discord messages like any other RoseChat message
 * Use RoseChat nicknames instead of Discord names
-* Fully convert Discord messages to Minecraft messages - including emojis, channel links and tags
-* Fully convert Minecraft messages to Discord messages - including emojis, channel links and tags
+* Fully convert Discord messages to Minecraft messages - including emojis, channel links, and tags
+* Fully convert Minecraft messages to Discord messages - including emojis, channel links, and tags
 * Send message embeds to Discord to add extra content to messages
 * Delete Discord messages from within Minecraft **Requires ProtocolLib**
 * Edit Discord message and have them update in Minecraft **Requires ProtocolLib**
