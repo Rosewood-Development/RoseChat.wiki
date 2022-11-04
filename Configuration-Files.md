@@ -25,7 +25,7 @@ chat-formats:
   group: '{group-prefix}{group-member-prefix}{player}{separator}{message}'
 ```
 
-These are used by RoseChat to decide the format of the message that should be sent to the players. Each item surrounded by `{}` are placeholders that are defined in [placeholders.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#placeholders.yml). These can be chained together to create a format perfect for you.
+These are used by RoseChat to decide the format of the message that should be sent to the players. Each item surrounded by `{}` are placeholders that are defined in [custom-placeholders.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#custom-placeholdersyml). These can be chained together to create a format perfect for you.
 
 ## channels.yml
 The channels file is used to define your own custom chat channels that can be used in-game. There are a few default channels to display how they work.
@@ -34,7 +34,7 @@ The channels file is used to define your own custom chat channels that can be us
 | Option      | Description | Example |
 | -           | -           | -       |
 | `default`   | This sets the channel as the default channel. <br/> Players will be placed into this channel when they first join the server. <br/> There can only be one default channel. | `default: true`
-| `format`    | The format of the channel. <br/> The format is the same as formats in config.yml, and uses placeholders defined in the placeholders.yml file. | `format: '{prefix}{player}{separator}{message}'`
+| `format`    | The format of the channel. <br/> The format is the same as formats in config.yml, and uses placeholders defined in the custom-placeholders.yml file. | `format: '{prefix}{player}{separator}{message}'`
 | `command`   | This creates a command alias for the channel. Players can then use that command to join the channel. | `command: staff` |
 | `radius`    | The radius defines the distance that chat messages can be read from. If two players are over `radius` blocks away from each other, they will not be able to read the others' message. | `radius: 200` |
 | `world`     | The world that the player has to be in to send and receive messages. | `world: skyblock`
@@ -66,7 +66,7 @@ The replacements file is used for replacing messages with other content. This ca
 | `regex`       | This should be enabled if you want the replacement to match with regex. <br/>This is optional. | `regex: true` |
 
 ## tags.yml
-The tags file can be used to create tags, these can tag specific players or add extra detail to messages.
+The tags file can be used to create tags; these can tag specific players or add extra detail to messages.
 
 ### Tag Options
 | Option        | Description | Example |
@@ -78,7 +78,7 @@ The tags file can be used to create tags, these can tag specific players or add 
 | `sound`       | The sound that will be sent to the player who receives the tag. <br/>`tag-online-players` must be enabled. <br/>Valid sounds can be viewed [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html). | `sound: BLOCK_NOTE_BLOCK_PLING`
 | `format`      | This is used the same as formats described earlier. The tag is replaced with this format. <br/>This is required. | `format: {player-tag}` |
 
-## placeholders.yml
+## custom-placeholders.yml
 The placeholders file is used to define placeholders that RoseChat uses. This is probably the most useful file. 
 It allows you to define different hover and click events based on different conditions. These can then be put together in a format to display that content to the players. The `{message}` placeholder is reserved for displaying messages, creating a placeholder called `message` will not do anything. 
 
@@ -119,7 +119,7 @@ prefix:
 This works similarly to the previous example, but using conditions to drive what is shown. In this instance the placeholder `%vault_rank%` is the condition. If the rank is `admin`, then the admin prefix will be shown and when hovered, the admin hover event will be shown. This works the same for click events.
 
 ### Conditions
-Conditions can work in a variety of ways. These are an examples of how conditions are formatted in RoseChat.<br/>
+Conditions can work in a variety of ways. These are an example of how conditions are formatted in RoseChat.<br/>
 Conditions can have operations in them, for example:
 
 | Condition | Definition | Example | Meaning |
