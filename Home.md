@@ -1,9 +1,9 @@
-![](https://imgur.com/)
+![](https://imgur.com/IAyRti3.png)
 
 &nbsp;
 
 ## What is RoseChat?
-Chat plugin innit
+A custom chat formatting plugin with conditional placeholder support.
 
 &nbsp;
 ## Support
