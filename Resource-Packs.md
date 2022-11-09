@@ -22,9 +22,9 @@ Note: The maximum size for these is 256x256.
 Then, navigate back to your `assets` folder. Enter the `minecraft` folder, or create it if it does not exist. 
 Enter the `font` folder, or create it if it does not exist.
 
-A file called `emoji.json` needs to be created, the name of this file will be the name of the font. This is also the name used for the font in RoseChat's `emojis.yml`
+A file called `default.json` needs to be created, the name of this file will be the name of the font. This is also the name used for the font in RoseChat's `emojis.yml`. I recommend sticking to `default.json` as it is the most convenient.
 
-![The emoji.json file in the font folder](https://user-images.githubusercontent.com/46502463/158430001-c2c2aa2f-b73d-4138-bea5-51e1f7f2e00a.png)
+![The emoji.json file in the font folder](https://user-images.githubusercontent.com/46502463/200878963-7dd6a5eb-ebf5-492d-bd36-a30c59971fdb.png)
 
 As this is a json file, it may be easier to use a Json Validator such as [JSONLint](https://jsonlint.com/) to make sure your file is formatted correctly.
 
@@ -62,7 +62,6 @@ rosewood:
   text: ':rosewood:'
   replacement: "\uE000"
   hover: '&b&o:rosewood:'
-  font: "emoji"
 ```
 This tells RoseChat to replace all instances of `:rosewood:` with the \uE000 character and the `emoji` font. This character will have been changed by the resource pack and therefore should show the image in-game, like this:
 
@@ -80,6 +79,10 @@ After adding `{prefix}` to a format, this will display the emoji wherever you de
 
 ![An admin prefix](https://user-images.githubusercontent.com/46502463/158439477-535887a3-f6c7-4b70-98c4-d505f6ba8f5e.png)
 
+#### Compatibility with ItemsAdder
+While using ItemsAdder, RoseChat emojis may not work as ItemsAdder creates the resource pack and overwrites the characters.
+It is recommended to use ItemsAdder for these emojis and prefixes as they can be used in multiple places and is easier to set up.
+However, if you want to keep using RoseChat emojis, the simplest way is to change the replacement and `chars` unicode character. For example, if the character is `\uE000`, changing it to `\uE100` should resolve the issue (if you have more ItemsAdder emojis/guis, you may need to increase the number to something higher).
 
 ### Shaders
 This, is an example of a shader:
@@ -87,7 +90,9 @@ This, is an example of a shader:
 ![Fancy Shader](https://user-images.githubusercontent.com/46502463/158444719-18a9d46e-259e-427a-9426-3a5d8ef3c0aa.gif)
 
 #### In RoseChat
-Shaders are currently not supported, but will be in the future. As of now, colours can be used to display shaders when using a resource pack.
+In RoseChat, shaders will work the same as below, by displaying them using a tag. 
+However, this creates some issues. As the shader replaces a color, such as `#FFFFFE`, players will not be able to use this color in-game or their message will be using the shader.
+To resolve this, RoseChat has a config option called `core-shader-colors`. This is a list of colors that RoseChat will shift slightly (for example, changing `#FFFFFE` to `#FFFFFD`) to allow players to use the color without using the shader. This change is not visible as the two colors are practically invisible.
 
 #### Custom Shaders
 Custom shaders are a _very_ complex topic, which requires knowledge of GLSL shaders. 
