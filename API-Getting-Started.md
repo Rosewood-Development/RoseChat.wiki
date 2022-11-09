@@ -4,7 +4,7 @@ RoseChat contains an API for retreiving plugin data or adding more content, like
 ## Setup
 We recommend that you use either Gradle or Maven to include the dependency for RoseChat in your project. Do not shade the entire plugin into your jar, it should only be added as an implementation. An alternative to using a dependency manager is to download the jar and reference it within your IDE manually.
 
-Replace $VERSION$ with the version of the plugin you are using. 
+Replace `$VERSION$` with the version of the plugin you are using. 
 
 ### Gradle
 
@@ -57,7 +57,7 @@ public class Example extends JavaPlugin {
             this.rcAPI = RoseChatAPI.getInstance();
         }
 
-        // When you want to acces the API, check if the instance is null
+        // When you want to access the API, check if the instance is null
         if (this.rcAPI != null) {
             // Do stuff with the API here
         }
