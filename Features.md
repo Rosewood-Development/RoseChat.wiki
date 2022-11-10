@@ -7,7 +7,8 @@
   * Legacy Minecraft Colors - Format: Use & before the a-f or 0-9<br/>
 ![Legacy Minecraft Colors](https://user-images.githubusercontent.com/46502463/158829737-3828bd62-c24b-48a6-ae35-f84305670ac2.png)
   * Legacy Minecraft Formatting - Format: Use & before k-o or r<br/>
-![Legacy Minecraft Formatting](https://user-images.githubusercontent.com/46502463/158830754-ad74a615-419b-4663-b1e6-0e11a9e9f0f7.gif)
+![Legacy Minecraft Formatting](https://user-images.githubusercontent.com/46502463/158830754-ad74a615-419b-4663-b1e6-0e11a9e9f0f7.gif)<br>
+    Formatting can also be removed by using a capital letter. For example, in `&l&oHello &Lplayer` the word `Hello` will be bold and italic, but the word `player` will no longer be bold, and only be italic.
   * 1.16+ Hex Colors - Format: #FFFFFF, &#FFFFFF, <#FFFFFF>, {#FFFFFF}<br/>
 ![Hex Colors](https://user-images.githubusercontent.com/46502463/158832635-8b7b66d5-b3dd-44e8-8a60-fcc9b19d8864.png)
   * Rainbow Color Formatting - Format: `<r>Text` or `<r:0.5>Text` for saturation<br/>
