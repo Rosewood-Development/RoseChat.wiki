@@ -1,7 +1,7 @@
 The most important file of RoseChat's API is the RoseChatAPI class, which can be found [here](https://github.com/Rosewood-Development/RoseChat/blob/master/src/main/java/dev/rosewood/rosechat/api/RoseChatAPI.java).<br>
 This class contains many functions which you may find useful.<br>
 
-The most convenient way of parsing a message is to use the `RoseChatAPI#parse()` function. This function will take a given string and parse it using RoseChat's message wrapper and message tokenizer system. This will allow colours (including hex, rainbow and gradient), emojis, tags, and everything else included in RoseChat, to be parsed.<br>
+The most convenient way of parsing a message is to use the `RoseChatAPI#parse()` function. This function will take a given string and parse it using RoseChat's message wrapper and message tokenizer system. This will allow colors (including hex, rainbow and gradient), emojis, tags, and everything else included in RoseChat, to be parsed.<br>
 
 There are a few variations of this function:<br><br>
 
