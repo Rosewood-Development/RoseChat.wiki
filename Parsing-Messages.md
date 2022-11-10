@@ -52,7 +52,7 @@ Before parsing the message, checking if the message `canBeSent()` may be useful 
 ```java
 BaseComponent[] message = messageWrapper.parse(format, viewer);
 ```
-The `parse` function parses the message using the provided format and viewer. A format is not needed, and the message should be parsed for each player that is going to receive it (however this may not be needed if you know that you message will 100% not change with a different player viewing it).<br><br>
+The `parse` function parses the message using the provided format and viewer. A format is not needed, and the message should be parsed for each player that is going to receive it (however this may not be needed if you know that your message will 100% not change with a different player viewing it).<br><br>
 Two other parsing functions are also available, `parseFromDiscord` which assumes the message comes from Discord, and things like Discord channels (#general), get parsed in here too. There is also `parseToDiscord`, which acts similarly but things like spoilers (||spoiler||) are parsed here.<br>
 
 Now that the message is parsed, functions such as `getTaggedPlayers()` become available to use.
