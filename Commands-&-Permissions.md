@@ -20,6 +20,7 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 | /**toggleemoji**  | Toggles the ability to automatically format emojis. | **rosechat.toggleemoji** |
 | /**channel**      | Joins or sends a message in a chat channel.         | **rosechat.channel** |
 |                   | Allows using a specific chat channel. The permission `rosechat.channel.global` is given to all players by default. | **rosechat.channel.\<channel\>** |
+|                   |  Allows joining an un-joinable channel. | **rosechat.channelbypass** |
 | /**\<channel\>**  | An alias for /channel \<channel\>. This command is defined in `channels.yml` | **rosechat.channel.\<channel\>** |
 | /**chat**         | Displays a list of admin commands for chat channels. | **rosechat.admin** |
 | /**chat mute**    | Mutes a chat channel. | **rosechat.admin.mute** |
