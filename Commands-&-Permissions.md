@@ -30,6 +30,7 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 | /**chat info**    | Displays info about a chat channel. | **rosechat.chat.info** |
 | /**chatcolor**    | Change your default chat color. | **rosechat.chatcolor** |
 | /**mute**         | Mutes a player. | **rosechat.mute** |
+| /**unmute**       | Removes a player's mute. | **rosechat.unmute** |
 |                   | Stops the player from being able to be muted. | **rosechat.mute.bypass** |
 | /**group**        | Displays a list of group chat commands. | **rosechat.group** |
 | /**group create** | Creates a new group chat. | **rosechat.group.create** |
