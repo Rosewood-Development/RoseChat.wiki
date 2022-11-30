@@ -43,7 +43,7 @@
 * Custom Emoji Support
   * Support for using a [resource pack](https://github.com/Rosewood-Development/RoseChat/wiki/Resource-Packs) to add custom images, then display them in-chat or in RoseChat placeholders<br/>
 ![Custom Emoji](https://user-images.githubusercontent.com/46502463/158841545-af65f802-bb05-4181-b48a-e782f606f784.png)
-* Core Shader Support **Coming Soon**
+* Core Shader Support
   * Support for using a resource pack to add core shaders, then display them in chat or in RoseChat placeholders<br/>
 ![Core Shaders](https://user-images.githubusercontent.com/46502463/158843105-0f6a9b4c-c38f-4cc6-abf3-c0c814d40a67.gif)
 * All this is also available in nicknames, channels, group chats, and private messages with permissions for everything!
