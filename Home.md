@@ -3,7 +3,7 @@
 &nbsp;
 
 ## What is RoseChat?
-A custom chat formatting plugin with conditional placeholder support.
+RoseChat is a chat plugin that allows you to format chat with channels, colors, placeholders, emojis, and more!
 
 &nbsp;
 ## Support
