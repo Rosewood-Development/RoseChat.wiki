@@ -53,7 +53,7 @@
 * Send messages in Discord channels with [DiscordSRV](https://www.spigotmc.org/resources/discordsrv.18494/)
 * Send messages across BungeeCord servers
 * Create staff-only or donator-only channels by giving players a permission
-* Create [custom formats](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#placeholdersyml) with placeholder support, hover events, chat events, and more
+* Create [custom formats](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#custom-placeholdersyml) with placeholder support, hover events, chat events, and more
 * Includes admin commands to manage channels, such as muting, clearing, moving players, or sudo-ing them
 * Create a command alias, like /staff, to make chatting easier
 
