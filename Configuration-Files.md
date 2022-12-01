@@ -53,7 +53,7 @@ The emojis file is used to define custom emojis. With a [Resource Pack](https://
 | `text`        | This is the text that the player will type before being replaced with an emoji. This can be anything.| `text: :rosewood:`
 | `replacement` | This is what the text will be replaced with. This can be anything. <br/>When using a resource pack, this should be a unicode number. | `replacement: "🌹"` |
 | `hover`       | This is what will be shown when the player hovers over the emoji. This can be anything. <br/> This is optional. | `hover: &b&o:rosewood:` |
-| `font`        | This is the font that will be used for the emoji. You can ignore this if not using a resource pack. | `font: emoji` |
+| `font`        | This is the font that will be used for the emoji. You can ignore this if not using a resource pack. This is optional, all emojis will use the "default" font unless specified otherwise. | `font: emoji` |
 
 ## replacements.yml
 The replacements file is used for replacing messages with other content. This can be used for fun, or to filter a message. For example, the [default file](https://github.com/Rosewood-Development/RoseChat/wiki/Default-replacements.yml) replaces `<3` with `❤️`. These are similar to emojis, but do not have a `font` option. They have a `regex` option which can be used to match replacements easier.
