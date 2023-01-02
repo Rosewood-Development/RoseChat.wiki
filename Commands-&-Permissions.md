@@ -76,6 +76,7 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 |                   | Allows using a specific replacement. <br/> Example Permission: `rosechat.replacement.regex-example`. | **rosechat.replacement.\<replacement\>** |
 |                   | Allows using emojis in different locations. <br/> A specific emoji permission is also required. | **rosechat.emojis.channel.\<channel\>** <br/> **rosechat.emojis.group** <br/> **rosechat.emojis.message** <br/> **rosechat.emojis.nickname** |
 |                   | Allows using a specific emoji. <br/> Example Permission: `rosechat.emoji.rosewood`. | **rosechat.emoji.\<emoji\>** |
+|                   | Allows using a specific color in chat. <br/>Requires `use-per-color-permissions` in `config.yml` to be enabled. <br/>A full list of colors can be found here: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/ChatColor.html<br/> Example Permission: `rosechat.color.red`. | **rosechat.color.\<color\>** |
 
 &nbsp;
 
