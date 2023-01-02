@@ -1,6 +1,6 @@
 ```yml
-# Tags can be used to tag specific players or add extra detail to messages.
-# Check the wiki for more information:
+# Tags can be used to tag specific players or add extra detail to a message.
+# Check the wiki for more information: https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#tagsyml
 
 # This tag allows players to use @<player>, e.g. "Hey @Lilac!"
 # The ID of the tag.
@@ -17,8 +17,14 @@ player:
   # Set to 'none' for no sound.
   sound: BLOCK_NOTE_BLOCK_PLING
 
-  # The format for this tag. These are placeholders defined in placeholders.yml.
+  # The format for this tag. These are placeholders defined in custom-placeholders.yml.
   format: '{player-tag}'
+
+# This tag is used for shaders, more information can be found on the wiki: https://github.com/Rosewood-Development/RoseChat/wiki/Resource-Packs#shaders
+bounce-tag:
+  prefix: '<bounce>'
+  suffix: '</bounce>'
+  format: '{bounce-tag}'
 
 # This tag allows players to use hashtags in-game.
 # For example, '#Rosewood' will turn blue.
@@ -33,7 +39,7 @@ money:
   format: '{money-tag}'
 
 # This tag allows for a spoiler in-game.
-# This makes the message black and players can over it to see the real message.
+# This makes the message black and players can hover over it to see the real message.
 # Format: <spoiler>Your Message</spoiler>
 spoiler:
   prefix: '<spoiler>'
