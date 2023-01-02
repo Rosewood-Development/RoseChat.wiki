@@ -1,10 +1,12 @@
 ```yaml
-#   _____                 _____ _           _
-#  |  __ \               / ____| |         | |
-#  | |__) |___  ___  ___| |    | |__   __ _| |_
-#  |  _  // _ \/ __|/ _ \ |    | '_ \ / _` | __|
-#  | | \ \ (_) \__ \  __/ |____| | | | (_| | |_
-#  |_|  \_\___/|___/\___|\_____|_| |_|\__,_|\__|
+#      __________                    _________  __            __   
+#      \______   \ ____  ______ ____ \_   ___ \|  |__ _____ _/  |_ 
+#       |       _//  _ \/  ___// __ \/    \  \/|  |  \\__  \\   __\
+#       |    |   (  <_> )___ \\  ___/\     \___|   Y  \/ __ \|  |  
+#       |____|_  /\____/____  >\___  >\______  /___|  (____  /__|  
+#              \/           \/     \/        \/     \/     \/      
+
+# 
 # The locale to use in the /locale folder
 # Default: en_US
 locale: en_US
@@ -17,7 +19,7 @@ moderation-settings:
   caps-checking-enabled: true
 
   # The maximum amount of capital letters that are allowed in one message.
-  # Using this allows for players to use words like 'LOL'.
+  # Using this allows players to use words like 'LOL'.
   # Default: 5
   maximum-caps-allowed: 5
 
@@ -34,8 +36,8 @@ moderation-settings:
   # Default: true
   spam-checking-enabled: true
 
-  # How many similar messages are allowed to be sent before it can be seen as spam?
-  # Using this allows for players to correct themselves if they have a typo.
+  # How many similar messages are allowed to be sent before it is seen as spam?
+  # Using this allows players to correct themselves if they have a typo.
   # Default: 5
   spam-message-count: 5
 
@@ -48,7 +50,8 @@ moderation-settings:
   # Default: true
   warn-on-spam-sent: true
 
-  # Should the plugin check for messages that contain URLs and IP addresseS?
+  # Should the plugin check for messages that contain URLs and IP addresses?
+  # If false, a player will still need permission to send URLs that can be clicked on.
   # Default: true
   url-checking-enabled: true
 
@@ -58,7 +61,7 @@ moderation-settings:
   # Default: true
   url-censoring-enabled: true
 
-  # Should the plugin send a warning message (defined in the locale file) when a player sends a message contain a URL or IP address?
+  # Should the plugin send a warning message (defined in the locale file) when a player sends a message that contains a URL or IP address?
   # Default: true
   warn-on-url-sent: true
 
@@ -67,15 +70,15 @@ moderation-settings:
   swear-checking-enabled: true
 
   # How similar are the messages that count as swears?
-  # For example, words that are more than 80% similar will not be sent.
-  # Default: 80.0
-  swear-filter-sensitivity: 80.0
+  # For example, words that are more than 85% similar will not be sent.
+  # Default: 85.0
+  swear-filter-sensitivity: 85.0
 
   # If a player sends a message that contains one of these words, then the message will not be sent.
   blocked-swears:
     - bitch
 
-  # Should the plugin send a warning message (defined in the locale file) when a player sends a message with  a blocked swear word.
+  # Should the plugin send a warning message (defined in the locale file) when a player sends a message with a blocked swear word?
   # Default: true
   warn-on-blocked-swear-sent: true
 
@@ -106,8 +109,21 @@ nickname-settings:
   # Default: true
   allow-nonalphanumeric-characters: true
 
+  # Should player display names be updated every time the player sends a message?
+  # When disabled, display names will only be updated when the player uses /nick.
+  # This allows other plugins to get the display name at the time that the player last sent a message,
+  # rather than when they set their nickname.
+  # Default: true
+  update-display-names-on-chat: true
+
 # General Miscellaneous Settings
 chat-settings:
+
+  # Should chat preview be enabled for 1.19 servers?
+  # You will also need to set previews-chat=true in the server.properties file.
+  # Enabling this setting will disable message signing from clients due to technical limitations.
+  # Default: true
+  chat-preview: true
 
   # Should players be allowed to message other players on connected servers?
   # Requires BungeeCord
@@ -121,15 +137,26 @@ chat-settings:
   # Default: BLOCK_NOTE_BLOCK_PLING
   message-sound: BLOCK_NOTE_BLOCK_PLING
 
-  # Should players be allowed to use Discord formatting in-game?
+  # Should players be allowed to use markdown formatting in-game?
   # For example, using **text** to bold something.
   # Default: true
-  use-discord-formatting-in-game: true
+  use-markdown-formatting-in-game: true
+
+  # Which colors are being used by core shaders?
+  # When a player uses one of these colors, RoseChat will shift the color slightly (#FFFFFE -> #FFFFFD) to avoid the shader being used without permission.
+  core-shader-colors:
+    - '#FFFFFE'
+
+  # Should there be a permission to use each chat color?
+  # For example, using 'rosechat.color.red' to use &c.
+  # A full list of colors can be found here: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/ChatColor.html
+  # Default: false
+  use-per-color-permissions: false
 
 # Discord Settings
 discord-settings:
 
-  # Should a player's in-game name (nickname, display name or username) be used instead of the Discord name?
+  # Should a player's in-game name (nickname, displayname or username) be used instead of the Discord name?
   # Will only work if a player links their accounts.
   # Requires DiscordSRV
   # Default: true
@@ -141,7 +168,7 @@ discord-settings:
   delete-discord-messages: true
 
   # Should messages sent in Discord require in-game permissions?
-  # For example, when sending a message with colour.
+  # For example, when sending a message with color.
   # Requires DiscordSRV
   # Default: true
   require-permissions: true
@@ -158,16 +185,22 @@ discord-settings:
   # Default: 3
   message-limit: 3
 
+  # Can players tag Discord members?
+  # Players can use @<username> in messages to tag a member.
+  # Requires DiscordSRV
+  # Default: true
+  can-tag-members: true
+
 # These are the the other chat formats in the plugin.
 chat-formats:
 
   # The format of a /message sent to another player.
-  # Default: {message-sent-sender}{message-sent-arrow}{message-sent-receiver}{message}
-  message-sent: '{message-sent-sender}{message-sent-arrow}{message-sent-receiver}{message}'
+  # Default: {message-sent}{message}
+  message-sent: '{message-sent}{message}'
 
   # The format of a /message received from another player.
-  # Default: {message-received-sender}{message-received-arrow}{message-received-receiver}{message}
-  message-received: '{message-received-sender}{message-received-arrow}{message-received-receiver}{message}'
+  # Default: {message-received}{message}
+  message-received: '{message-received}{message}'
 
   # The format of a spied /message.
   # Default: {spy-prefix}{spy-players}{message}
@@ -216,20 +249,19 @@ chat-formats:
   discord-to-minecraft: '{from-discord}{discord-player}{separator}{message}'
 
 # Discord Format Settings
-# Requires DiscordSRV
-discord-formats:
+markdown-formats:
 
-  # Default: &l
-  bold: '&l'
+  # Default: &l%message%&L
+  bold: '&l%message%&L'
 
-  # Default: &n
-  underline: '&n'
+  # Default: &n%message%&N
+  underline: '&n%message%&N'
 
-  # Default: &m
-  strikethrough: '&m'
+  # Default: &m%message%&M
+  strikethrough: '&m%message%&M'
 
-  # Default: &o
-  italic: '&o'
+  # Default: &o%message%&O
+  italic: '&o%message%&O'
 
   # Default: <spoiler>%message%</spoiler>
   spoiler: <spoiler>%message%</spoiler>
@@ -243,6 +275,10 @@ discord-formats:
   # Default: &2> &o
   block-quotes: '&2> &o'
 
+  # Default: {url}
+  url: '{url}'
+
+  # Requires DiscordSRV
   # Default: {discord-channel-link}
   channel-link: '{discord-channel-link}'
 
@@ -282,7 +318,4 @@ mysql-settings:
   # The number of connections to make to the database
   # Default: 3
   connection-pool-size: 3
-
-# That's everything! You reached the end of the configuration.
-# Enjoy the plugin!
 ```
