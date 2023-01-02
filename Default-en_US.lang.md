@@ -49,7 +49,7 @@ command-socialspy-disabled: '&eYou have &cdisabled &b%type% &espy.'
 command-socialspy-message: message
 command-socialspy-channel: channel
 command-socialspy-group: group
-command-socialspy-all: message, channel and group
+command-socialspy-all: message, channel, and group
 
 # ToggleMessage Command
 command-togglemessage-description: '&8 - &d/togglemessage &7- Toggles the ability to receive messages.'
@@ -80,6 +80,7 @@ command-channel-not-found: '&cThis channel does not exist.'
 command-channel-joined: '&eYou are now using the &b%id% &echannel.'
 command-channel-custom-usage: '&e/%channel% &e<message>'
 command-channel-not-joinable: '&cThis channel cannot be joined.'
+command-channel-cannot-message: '&cYou cannot send a message in this channel!'
 
 # Chat Command
 command-chat-description: '&8 - &d/chat &7- Displays the admin help menu.'
@@ -120,6 +121,9 @@ command-chat-info-format: |-
   &eDefault: &b%default% &7| &eMuted: &b%muted% &7| &eCommand: &c%command%
   &eWorld: &a%world% &7| &eJoinable: &b%joinable% &7| &eDiscord: &b%discord%
   &ePlayers: &b%players% &7| &eServers: &b%servers%
+command-chat-info-true: 'true'
+command-chat-info-false: 'false'
+command-chat-info-none: None
 
 # Group Chat Command
 command-gc-description: '&8 - &d/gc &7- Displays the group chat help menu.'
@@ -138,6 +142,7 @@ command-gc-create-description: '&8 - &b/gc create &7- Creates a new group chat.'
 command-gc-create-usage: '&e/gc create <id> <display name>'
 command-gc-create-success: '&eYou have created a new group chat called &b%name%&e. Use &b/gc invite &eto invite a player.'
 command-gc-create-fail: '&cYou already own a group chat!'
+command-gc-already-exists: '&cA group chat with this name already exists!'
 
 # Group Chat Invite Command
 command-gc-invite-description: '&8 - &b/gc invite &7- Invites a player to the group chat.'
@@ -212,8 +217,11 @@ command-gcm-enter-message: '&cPlease enter a message.'
 # Color Command
 command-color-description: '&8 - &d/color &7- Change your default chat color.'
 command-color-usage: '&e/color <color>'
-command-color-success: '&eYour new chat color is &f%color%&e&r.'
+command-color-success: '&eYour new chat color is &f%color%&e.'
 command-color-invalid: '&eThis is not a valid color!'
+command-color-removed: '&eYour chat color has been removed.'
+command-color-gradient: Gradient
+command-color-rainbow: Rainbow
 
 # Mute Command
 command-mute-description: '&8 - &d/mute &7- Mute a player.'
@@ -235,6 +243,11 @@ command-mute-hours: hours
 command-mute-months: months
 command-mute-years: years
 
+# Unmute Command
+command-unmute-description: '&8 - &d/unmute &7- Removes a player''s mute.'
+command-unmute-usage: '&e/unmute <player>'
+command-unmute-success: '&b%player% &eis no longer muted.'
+
 # Nickname Command
 command-nickname-description: '&8 - &d/nickname &7- Change a display name.'
 command-nickname-usage: '&e/nickname <name/player> [name/off]'
@@ -249,4 +262,10 @@ command-ignore-description: '&8 - &d/ignore &7- Stops you from seeing a player''
 command-ignore-usage: '&e/ignore <player>'
 command-ignore-ignored: '&eYou are now ignoring &b%player%&e.'
 command-ignore-unignored: '&eYou are no longer ignoring &b%player%&e.'
+
+# Debug Command
+command-debug-description: '&8 - &d/rc debug &7- Toggles debug mode.'
+command-debug-on: '&eDebug mode is now &aon&e. Use &b/rc debug &eagain to save debug information.'
+command-debug-off: '&eDebug mode is now &coff&e. A new file has been saved in &bplugins/RoseChat/debug&e.'
+
 ```
