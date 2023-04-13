@@ -6,6 +6,7 @@ There are many different uses for PlaceholderAPI in RoseChat. The first is using
 | -                                      | -                                                                              |
 | %rosechat_chat_color%                  | The current chat color that the player is using (e.g. &c) .                    |
 | %rosechat_nickname%                    | The nickname that the player has, unformatted (e.g. <r:0.3>Lilac).       |
+| %rosechat_nickname_fallback%           | The nickname that the player has, or the display name if no nickname is set. |
 | %rosechat_current_channel%             | The current channel that the player is in.                                     |
 | %rosechat_is_muted%                    | Whether or not the player is muted.                                            |
 | %rosechat_mute_time%                   | The amount of time left in a player's mute, in seconds.                        |
