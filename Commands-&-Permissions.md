@@ -42,11 +42,12 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 | /**group leave**  | Leaves a group chat. | **rosechat.group.leave** |
 | /**group members**| Displays the members in the group chat. | **rosechat.group.members** |
 | /**group info**   | Displays info about a group chat. | **rosechat.group.info** |
-|                   | Allows managing groups that you do not own. <br/> For example, using `/group disband <group>` to delete a group that you do not own. | **rosechat.group.admin** |
+|                   | Allows managing groups that you do not own. <br/>For example, using `/group disband <group>` to delete a group that you do not own. | **rosechat.group.admin** |
 | /**gmsg**         | Sends a message in a group chat. | **rosechat.group.message** |
 | /**nickname**     | Change your own, or another players, nickname. | **rosechat.nickname** |
 | /**nickcolor**    | Change the color of your nickname.<br/>This uses the same permissions as nicknames. For example, **rosechat.color.nickname**| **rosechat.nickcolor** |
 |                   | Allows changing another player's nickname. | **rosechat.nickname.others** |
+|                   | Allows a player to edit their nickname. <br/>This is given to everyone by default.<br/>When negated, a player will only be able to add colors to their nickname.<br/>For example, `Lilac` could change to `&cLilac`, but not `Lilaaac`.| **rosechat.nickname.edit** |
 | /**ignore**       | Ignores messages from another player. | **rosechat.ignore** |
 |                   | Required for players to click the delete message button. | **rosechat.deletemessage** |
 |                   | Allows players to delete messages sent from the server to the player. <br/> For example, `<player> has joined the server`. | **rosechat.deletemessages.client** |
