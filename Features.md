@@ -56,6 +56,9 @@
 * Create [custom formats](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#custom-placeholdersyml) with placeholder support, hover events, chat events, and more
 * Includes admin commands to manage channels, such as muting, clearing, moving players, or sudo-ing them
 * Create a command alias, like /staff, to make chatting easier
+* Supports [many plugins](https://github.com/Rosewood-Development/RoseChat/wiki/Plugin-Support)!
+* Create override commands, to re-route other plugin chats to RoseChat
+* Create shout commands, to quickly send a message in other channels
 
 ### Group Chats
 * Players can create group chats, like party chats, with their friends
