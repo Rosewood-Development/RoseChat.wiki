@@ -29,6 +29,7 @@ moderation-settings:
   lowercase-caps-enabled: true
 
   # Should the plugin send a warning message (defined in the locale file) when a player sends a message that contains too many capital letters?
+  # This requires lowercase-caps-enabled to be false, as the message will not be sent.
   # Default: true
   warn-on-caps-sent: true
 
@@ -41,10 +42,12 @@ moderation-settings:
   # Default: 5
   spam-message-count: 5
 
-  # How similar are the messages that count as spam?
-  # For example, messages that are more than 70% similar will not be sent.
-  # Default: 70.0
-  spam-filter-sensitivity: 70.0
+  # The sensitivity of the spam filter.
+  # A higher number will catch words that are more different.
+  # For example, a low sensitivity will catch bitch and bítch, but a high sensitivity may catch batch.
+  # A lower value may be preferred to prevent catching real words.
+  # Default: 30.0
+  spam-filter-sensitivity: 30.0
 
   # Should the plugin send a warning message (defined in the locale file) when a player spams?
   # Default: true
@@ -62,6 +65,7 @@ moderation-settings:
   url-censoring-enabled: true
 
   # Should the plugin send a warning message (defined in the locale file) when a player sends a message that contains a URL or IP address?
+  # This requires url-censoring-enabled to be false, as the message will not be sent.
   # Default: true
   warn-on-url-sent: true
 
@@ -69,10 +73,12 @@ moderation-settings:
   # Default: true
   swear-checking-enabled: true
 
-  # How similar are the messages that count as swears?
-  # For example, words that are more than 85% similar will not be sent.
-  # Default: 85.0
-  swear-filter-sensitivity: 85.0
+  # The sensitivity of the swear filter.
+  # A higher number will catch words that are more different.
+  # For example, a low sensitivity will catch bitch and bítch, but a high sensitivity may catch batch.
+  # A lower value may be preferred to prevent catching real words.
+  # Default: 25.0
+  swear-filter-sensitivity: 25.0
 
   # If a player sends a message that contains one of these words, then the message will not be sent.
   blocked-swears:
@@ -119,7 +125,7 @@ nickname-settings:
 # General Miscellaneous Settings
 chat-settings:
 
-  # Should chat preview be enabled for 1.19 servers?
+  # Should chat preview be enabled for 1.19.1 and 1.19.2 servers?
   # You will also need to set previews-chat=true in the server.properties file.
   # Enabling this setting will disable message signing from clients due to technical limitations.
   # Default: true
@@ -129,6 +135,11 @@ chat-settings:
   # Requires BungeeCord
   # Default: true
   allow-bungeecord-messages: true
+
+  # How long should the server wait when sending a message to another server?
+  # Requires BungeeCord
+  # Default: 500
+  bungeecord-message-timeout: 500
 
   # The sound that will be sent to a player when they receive a message.
   # Players can individually disable this in-game with /togglesound.
@@ -148,15 +159,21 @@ chat-settings:
     - '#FFFFFE'
 
   # Should there be a permission to use each chat color?
-  # For example, using 'rosechat.color.red' to use &c.
+  # For example, using 'rosechat.red.<location>' to use &c.
+  # More information can be found on the wiki: https://github.com/Rosewood-Development/RoseChat/wiki/Commands-%26-Permissions/
   # A full list of colors can be found here: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/ChatColor.html
   # Default: false
   use-per-color-permissions: false
 
+  # How often, in ticks, should the plugin check if a player is in a region associated with a WorldGuard channel?
+  # Requires WorldGuard
+  # Default: 20
+  worldguard-check-interval: 20
+
 # Discord Settings
 discord-settings:
 
-  # Should a player's in-game name (nickname, displayname or username) be used instead of the Discord name?
+  # Should a player's in-game name (nickname, displayname, or username) be used instead of the Discord name?
   # Will only work if a player links their accounts.
   # Requires DiscordSRV
   # Default: true
@@ -201,6 +218,10 @@ chat-formats:
   # The format of a /message received from another player.
   # Default: {message-received}{message}
   message-received: '{message-received}{message}'
+
+  # The format of a /message which will be displayed in the console.
+  # Default: {console-message}{message}
+  console-message: '{console-message}{message}'
 
   # The format of a spied /message.
   # Default: {spy-prefix}{spy-players}{message}
@@ -318,4 +339,5 @@ mysql-settings:
   # The number of connections to make to the database
   # Default: 3
   connection-pool-size: 3
+
 ```
