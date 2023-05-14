@@ -7,21 +7,21 @@ There are a few variations of this function:<br><br>
 
 This method simply parses the message.
 ```java
-BaseComponent[] parse(RoseSender sender, RoseSender viewer, String message)
+BaseComponent[] parse(RosePlayer sender, RosePlayer viewer, String message)
 ```
 
 This method allows you to use placeholders in the message.
 ```java
-BaseComponent[] parse(RoseSender sender, RoseSender viewer, String message, StringPlaceholders placeholders)
+BaseComponent[] parse(RosePlayer sender, RosePlayer viewer, String message, StringPlaceholders placeholders)
 ```
 
 This method allows using a [MessageLocation](https://github.com/Rosewood-Development/RoseChat/blob/master/src/main/java/dev/rosewood/rosechat/message/MessageLocation.java) to check for permissions.
 ```java
-BaseComponent[] parse(MessageLocation location, RoseSender sender, RoseSender viewer, String message)
+BaseComponent[] parse(RosePlayer sender, RosePlayerviewer, String message, MessageLocation location)
 ```
 
-#### RoseSender
-The [RoseSender](https://github.com/Rosewood-Development/RoseChat/blob/master/src/main/java/dev/rosewood/rosechat/message/RoseSender.java) object is used by RoseChat to give more information to a Player object. When you need to use a RoseSender, you can just create a `new RoseSender()`. This object has a few different constructors, but passing a Player object through is the most common.
+#### RosePlayer
+The [RosePlayer](https://github.com/Rosewood-Development/RoseChat/blob/master/src/main/java/dev/rosewood/rosechat/message/RosePlayer.java) object is used by RoseChat to give more information to a Player object. When you need to use a RoseSender, you can just create a `new RosePlayer()`. This object has a few different constructors, but passing a Player object through is the most common.
 
 This is an example of how to use these together, for parsing a message when the player joins.
 ```java
@@ -36,26 +36,74 @@ public void onPlayerJoin(PlayerJoinEvent event) {
 }
 ```
 
-#### Message Wrappers
-An alternative way to parse a message is by creating a `new MessageWrapper()`.<br>
-This class is useful as by default, parsed messages do not filter things like URLs and spam.
-An example of this used within RoseChat:
-```java
-MessageWrapper messageWrapper = new MessageWrapper(roseSender, MessageLocation.CHANNEL, channel, message).filter().applyDefaultColor();
-```
-This creates a new message wrapper with the given RoseSender. A message location is specified so that permissions can be checked. A channel or group also needs to be provided.<br>
-Then, the message is filtered and the player's chat color is applied.<br>
-Once this message wrapper is created, it needs to be parsed before it can do anything.<br>
+When parsing a single message, this may be preferred. However, to allow multiple messages to be sent at the same time to multiple players, these should be sent asynchronously.<br>
+The [RoseChatChannel](https://github.com/Rosewood-Development/RoseChat/blob/master/src/main/java/dev/rosewood/rosechat/hook/channel/rosechat/RoseChatChannel.java) class displays how.<br>
 
-Before parsing the message, checking if the message `canBeSent()` may be useful to see if the filter system caught anything that should not be sent. The function `getFilterType()` can provide you with the reason why the message was filtered.
+The `parse` method creates a single `RoseMessage` object, intended to be viewed the same by any player.<br>
+Creating a new `RoseMessage` object for each player allows each player to receive a message unique to them.
 
+#### Rose Messages
+The preferred way to send a message to multiple players is by creating a `new RoseMessage()`.<br>
+This class is useful as, by default, parsed messages do not filter things like URLs and spam.
+
+An example of this is used in the RoseChatChannel class:
 ```java
-BaseComponent[] message = messageWrapper.parse(format, viewer);
+
+        // Create the rules for this message.
+        MessageRules rules = new MessageRules().applyAllFilters().applySenderChatColor();
+
+        // Parses the first message synchronously
+        // Allows for creating a token storage.
+        RoseMessage roseMessage = new RoseMessage(sender, this, message);
+        roseMessage.applyRules(rules);
+
+        // Check if the message is allowed to be sent.
+        if (roseMessage.isBlocked()) {
+            if (roseMessage.getFilterType() != null)
+                roseMessage.getFilterType().sendWarning(sender);
+            return;
+        }
+
+        BaseComponent[] parsedConsoleMessage = roseMessage.parse(new RosePlayer(Bukkit.getConsoleSender()), this.getFormat());
+
+        // Send the parsed message to the console
+        Bukkit.getConsoleSender().spigot().sendMessage(parsedConsoleMessage);
+
 ```
-The `parse` function parses the message using the provided format and viewer. A format is not needed, and the message should be parsed for each player that is going to receive it (however this may not be needed if you know that your message will 100% not change with a different player viewing it).<br><br>
-Two other parsing functions are also available, `parseFromDiscord` which assumes the message comes from Discord, and things like Discord channels (#general), get parsed in here too. There is also `parseToDiscord`, which acts similarly but things like spoilers (||spoiler||) are parsed here.<br>
+
+This creates a new `MessageRules` object, which defines the rules of the message, and if a message should be filtered based on the permissions of the sender. It also applies the sender's chat colour.<br>
+A `RoseMessage` object is then created, passing in the sender, channel, and message. Then the rules are applied. At this stage, the message is changed to be filtered.<br>
+
+Before a message is parsed, checking if `isBlocked()` may be useful to see if the filter system caught anything that should not be sent. The function `getFilterType()` can provide you with the reason why the message was filtered.<br>
+
+After this, the message is parsed with a viewer and format. This is first parsed for the console, so that the console receives the message, but also so that the `tokens` are generated and cached, allowing for further optimization.<br>
+RoseChat will, essentially, cache part of the message so it does not needed to be parsed every time for every player, only when the content should change, such as a per-player placeholder.<br>
+A format is not needed, and `null` can be passed.<br>
+
+There are several `parse` functions in the `RoseMessage` class.<br>
+The first simply parses the message as it should be seen in-game.
+```java
+BaseComponent[] parse(RosePlayer viewer, String format)
+```
+
+The second treats the message as if it was sent from Discord, converting Discord formatting to Minecraft. A discord id can be passed to allow messages to be deleted in Discord.
+```java
+BaseComponent[] parseMessageFromDiscord(RosePlayer viewer, String format, String discordId)
+```
+
+The third treats the message as if it was sent to Discord, converting Minecraft formatting to Discord.
+```java
+BaseComponent[] parseMessageToDiscord(RosePlayer viewer, String format)
+```
+
+The fourth treats the message as if it was going to be sent to a Bungee server.
+```java
+BaseComponent[] parseBungeeMessage(RosePlayer viewer, String format)
+```
+
+The final method allows a [MessageParser]() to be specified, and a discord id too, if needed..
+```
+BaseComponent[] parse(MessageParser parser, RosePlayer viewer, String format, String discordId) {
+```
 
 Now that the message is parsed, functions such as `getTaggedPlayers()` become available to use.
-
-#### Tokenizers
-Tokenizers are used in RoseChat to convert an input to an output. For example, converting `&c` into a colour, or changing `%player_name%` into a player's name.
