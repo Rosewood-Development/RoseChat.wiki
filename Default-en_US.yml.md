@@ -117,10 +117,7 @@ command-chat-sudo-usage: '&e/chat sudo <player> <channel> <message>'
 command-chat-info-description: '&8 - &c/chat info &7- View information about a chat channel.'
 command-chat-info-usage: '&e/chat info <channel>'
 command-chat-info-title: '&7[&c%id% Info&7]'
-command-chat-info-format: |-
-  &eDefault: &b%default% &7| &eMuted: &b%muted% &7| &eCommand: &c%command%
-  &eWorld: &a%world% &7| &eJoinable: &b%joinable% &7| &eDiscord: &b%discord%
-  &ePlayers: &b%players% &7| &eServers: &b%servers%
+command-chat-info-format: '&7| &eDefault: &b%default% &7| &eMuted: &b%muted% &7| &eCommands: &c%commands% &7| &eWorlds: &a%worlds% &7| &eJoinable: &b%joinable% &7| &eDiscord: &b%discord% &7| &ePlayers: &b%players% &7| &eServers: &b%servers%'
 command-chat-info-true: 'true'
 command-chat-info-false: 'false'
 command-chat-info-none: None
@@ -256,16 +253,34 @@ command-nickname-other: '&b%player%&e''s new nickname is: &f%name%&e.'
 command-nickname-too-short: '&cThis nickname is too short!'
 command-nickname-too-long: '&cThis nickname is too long!'
 command-nickname-not-allowed: '&cThis nickname is not allowed!'
+command-nickname-colors-only: '&cYou can only use colors in your nickname!'
 
 # Ignore Command
 command-ignore-description: '&8 - &d/ignore &7- Stops you from seeing a player''s messages.'
 command-ignore-usage: '&e/ignore <player>'
 command-ignore-ignored: '&eYou are now ignoring &b%player%&e.'
 command-ignore-unignored: '&eYou are no longer ignoring &b%player%&e.'
+command-ignore-list-title: '&eYou are ignoring %amount% players:'
+command-ignore-list-color: '&e'
+command-ignore-list-separator: '&7, &e'
 
 # Debug Command
 command-debug-description: '&8 - &d/rc debug &7- Toggles debug mode.'
+command-debug-usage: '&e/rc debug'
 command-debug-on: '&eDebug mode is now &aon&e. Use &b/rc debug &eagain to save debug information.'
 command-debug-off: '&eDebug mode is now &coff&e. A new file has been saved in &bplugins/RoseChat/debug&e.'
+
+# Nick Color Command
+command-nickcolor-description: '&8 - &d/nickcolor &7- Change your nickname color.'
+command-nickcolor-usage: '&e/nickcolor <color>'
+command-nickcolor-success: '&eYour new nickname is: &f%name%&e.'
+command-nickcolor-invalid: '&eThis is not a valid color!'
+command-nickcolor-removed: '&eYour nickname color has been removed.'
+
+# Chat Toggle Command
+command-chat-toggle-description: '&8 - &c/chat toggle &7- Toggles seeing a channel.'
+command-chat-toggle-usage: '&e/chat toggle <channel>'
+command-chat-toggle-on: '&eYou will now see the &b%channel% &echannel.'
+command-chat-toggle-off: '&eYou will no longer see the &b%channel% &echannel.'
 
 ```
