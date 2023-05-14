@@ -22,12 +22,13 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 |                   | Allows using a specific chat channel. The permission `rosechat.channel.global` is given to all players by default. | **rosechat.channel.\<channel\>** |
 |                   |  Allows joining an un-joinable channel. | **rosechat.channelbypass** |
 | /**\<channel\>**  | An alias for /channel \<channel\>. This command is defined in `channels.yml` | **rosechat.channel.\<channel\>** |
-| /**chat**         | Displays a list of admin commands for chat channels. | **rosechat.admin** |
-| /**chat mute**    | Mutes a chat channel. | **rosechat.admin.mute** |
-| /**chat clear**   | Clears a chat channel. | **rosechat.admin.clear** |
-| /**chat move**    | Moves a player to another chat channel. | **rosechat.admin.move** |
-| /**chat sudo**    | Sends a message as another player, in a chat channel. | **rosechat.admin.sudo** |
+| /**chat**         | Displays a list of admin commands for chat channels. | **rosechat.chat** |
+| /**chat mute**    | Mutes a chat channel. | **rosechat.chat.mute** |
+| /**chat clear**   | Clears a chat channel. | **rosechat.chat.clear** |
+| /**chat move**    | Moves a player to another chat channel. | **rosechat.chat.move** |
+| /**chat sudo**    | Sends a message as another player, in a chat channel. | **rosechat.achat.sudo** |
 | /**chat info**    | Displays info about a chat channel. | **rosechat.chat.info** |
+| /**chat toggle**  | Disables seeing a channel. | **rosechat.chat.toggle.<channel>** |
 | /**chatcolor**    | Change your default chat color. | **rosechat.chatcolor** |
 | /**mute**         | Mutes a player. | **rosechat.mute** |
 | /**unmute**       | Removes a player's mute. | **rosechat.unmute** |
