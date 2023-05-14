@@ -37,7 +37,7 @@ public void onPlayerJoin(PlayerJoinEvent event) {
 ```
 
 When parsing a single message, this may be preferred. However, to allow multiple messages to be sent at the same time to multiple players, these should be sent asynchronously.<br>
-The [RoseChatChannel](https://github.com/Rosewood-Development/RoseChat/blob/master/src/main/java/dev/rosewood/rosechat/hook/channel/rosechat/RoseChatChannel.java) class displays how.<br>
+The [RoseChatChannel](https://github.com/Rosewood-Development/RoseChat/blob/master/src/main/java/dev/rosewood/rosechat/hook/channel/rosechat/RoseChatChannel.java) class displays how, by using the `RoseChat.MESSAGE_THREAD_POOL`.
 
 The `parse` method creates a single `RoseMessage` object, intended to be viewed the same by any player.<br>
 Creating a new `RoseMessage` object for each player allows each player to receive a message unique to them.
