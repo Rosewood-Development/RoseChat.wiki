@@ -28,7 +28,7 @@
 * **[Getting Started](https://github.com/Rosewood-Development/RoseChat/wiki/API-Getting-Started)**
   * [Parsing Messages](https://github.com/Rosewood-Development/RoseChat/wiki/Parsing-Messages)
   * [Message Parser](https://github.com/Rosewood-Development/RoseChat/wiki/Parsing-Messages#message-parsers)
-  * [Tokens & Tokenizers](https://github.com/Rosewood-Development/RoseChat/wiki/Parsing-Messages#tokens--tokenizers)
+  * [Tokens & Tokenizers](https://github.com/Rosewood-Development/RoseChat/wiki/Tokens-&-Tokenizers)
   * [Custom Channels](https://github.com/Rosewood-Development/RoseChat/wiki/Parsing-Messages#custom-channels)
 ## Support
 **[Join our Discord Server!](https://discord.gg/MgUsTBK)**
