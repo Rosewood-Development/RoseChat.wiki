@@ -35,15 +35,19 @@ The channels file is used to define your own custom chat channels that can be us
 | -           | -           | -       |
 | `default`   | This sets the channel as the default channel. <br/> Players will be placed into this channel when they first join the server. <br/> There can only be one default channel. | `default: true`
 | `format`    | The format of the channel. <br/> The format is the same as formats in config.yml, and uses placeholders defined in the custom-placeholders.yml file. | `format: '{prefix}{player}{separator}{message}'`
-| `command`   | This creates a command alias for the channel. Players can then use that command to join the channel. | `command: staff` |
+| `commands`   | This creates command aliases for the channel. Players can then use that command to join the channel. | `commands:` <br> `  - staff` |
 | `radius`    | The radius defines the distance that chat messages can be read from. If two players are over `radius` blocks away from each other, they will not be able to read the others' message. | `radius: 200` |
-| `world`     | The world that the player has to be in to send and receive messages. | `world: skyblock`
+| `worlds`     | The worlds that the player has to be in to send and receive messages. | `worlds:` <br>`  - skyblock`
 | `auto-join` | If this is enabled, and combined with a `world` setting, when a player enters the world they will also join the channel. | `auto-join: true`
 | `visible-anywhere` | If this is enabled, players in this channel will be able to see the messages while they're using another channel. | `visible-anywhere: true`
 | `joinable` | If this is enabled, the channel can be joined with a command. Disable this to stop players using a command to join. <br/> This can be combined with `visible-anywhere` and `world` to only allow players to talk in the channel with a command, or when in a specific world. <br/> This is enabled by default. | `joinable: false` |
 | `discord` | The DiscordSRV channel that messages can be sent and received from. <br/> This needs to match a channel defined in DiscordSRV's config file. <br/>Requires [DiscordSRV](https://www.spigotmc.org/resources/discordsrv.18494/) installed. | `discord: global` |
 | `servers` | This allows messages to be sent to the listed servers. <br/> This needs to match a server defined in bungeecord.yml. <br/> Requires BungeeCord. | `servers:`<br/>`  - skyblock` |
 | `keep-format-over-bungee` | This allows this channel's format to be sent over bungee servers. This is very useful when you have placeholders for a specific player on one server, and need them on the second server. <br/>Requires BungeeCord. | `keep-format-over-bungee: true` |
+| `override-commands` | This allows another plugin's commands to be overriden, so chat messages can be sent via RoseChat instead. For example, overriding the command `island chat` will allow players to use `/island chat` to talk in this channel. | `override-commands: ` <br> `  - 'island chat'`
+| `shout-commands` | This allows a player to use a prefix in their message to send that message to another channel. For example, `!hello` could send `hello` to the global channel. | `shout-commands: ` <br> `  - ! ` |
+
+Other options in channels.yml are related to specific plugins, these can be viewed [here](https://github.com/Rosewood-Development/RoseChat/wiki/Plugin-Support).
 
 ## emojis.yml
 The emojis file is used to define custom emojis. With a [Resource Pack](https://github.com/Rosewood-Development/RoseChat/wiki/Resource-Packs) these can include custom images. This file is different to `replacements.yml` as it has a `font` option, which allows resource packs to handle what the emojis look like.
