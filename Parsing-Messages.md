@@ -101,9 +101,16 @@ The fourth treats the message as if it was going to be sent to a Bungee server.
 BaseComponent[] parseBungeeMessage(RosePlayer viewer, String format)
 ```
 
-The final method allows a [MessageParser]() to be specified, and a discord id too, if needed..
+The final method allows a MessageParser to be specified, and a discord id too, if needed..
 ```
 BaseComponent[] parse(MessageParser parser, RosePlayer viewer, String format, String discordId) {
 ```
 
 Now that the message is parsed, functions such as `getTaggedPlayers()` become available to use.
+
+### Message Parsers
+A message parser is a way of deciding what to do with a message when it is parsed.<br>
+Typically, this consists of combining multiple [tokenizers]() to create a final message.<br>
+An example of a MessageParser can be seen [here](https://github.com/Rosewood-Development/RoseChat/blob/master/src/main/java/dev/rosewood/rosechat/message/parser/RoseChatParser.java).<br>
+This MessageParser, like others, splits a format and tokenizes the prefix, message, and suffix, then combines them to deliver the final message.<br>
+A MessageParser is simply called when the message is parsed, so anything can be done to the message.
