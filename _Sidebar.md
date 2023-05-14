@@ -19,6 +19,7 @@
   * [DiscordSRV Support](https://github.com/Rosewood-Development/RoseChat/wiki/Features#discordsrv-support)
 * **[Compatibility](https://github.com/Rosewood-Development/RoseChat/wiki/Compatibility)**
   * [PlaceholderAPI Support](https://github.com/Rosewood-Development/RoseChat/wiki/PlaceholderAPI-Support)
+  * [Plugin Support](https://github.com/Rosewood-Development/RoseChat/wiki/Plugin-Support)
 * **[Incompatibility](https://github.com/Rosewood-Development/RoseChat/wiki/Incompatibility)**
 * **[FAQ](https://github.com/Rosewood-Development/RoseChat/wiki/Frequently-Asked-Questions)**
 * **[Resource Packs](https://github.com/Rosewood-Development/RoseChat/wiki/Resource-Packs)**
