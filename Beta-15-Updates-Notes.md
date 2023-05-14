@@ -4,7 +4,7 @@
   * Messages sent to multiple players are now asynchronous
   * Tokens are now cached and re-used.
 
-* Added support for several plugins
+* Added [support](https://github.com/Rosewood-Development/RoseChat/wiki/Plugin-Support) for several plugins
   * The following plugins can have RoseChat channels:
     * WorldGuard (Region Whitelist and Blacklist Channels)
     * Towny (Town, Nation and Ally Channels)
