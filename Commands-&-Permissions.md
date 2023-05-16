@@ -44,6 +44,7 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 | /**group members**| Displays the members in the group chat. | **rosechat.group.members** |
 | /**group info**   | Displays info about a group chat. | **rosechat.group.info** |
 |                   | Allows managing groups that you do not own. <br/>For example, using `/group disband <group>` to delete a group that you do not own. | **rosechat.group.admin** |
+|                   | Limits the amount of group chats a player can be in. | **rosechat.groups.<#>** | 
 | /**gmsg**         | Sends a message in a group chat. | **rosechat.group.message** |
 | /**nickname**     | Change your own, or another players, nickname. | **rosechat.nickname** |
 | /**nickcolor**    | Change the color of your nickname.<br/>This uses the same permissions as nicknames. For example, **rosechat.color.nickname**| **rosechat.nickcolor** |
