@@ -1,5 +1,5 @@
 * Heavily optimized messages.
-  * Messages should not send a lot quicker, especially when using a large amount of hover/click events.
+  * Messages should now send a lot quicker, especially when using a large amount of hover/click events.
   * Thanks Nicole!
 
 * Added support for third-party discord plugins
