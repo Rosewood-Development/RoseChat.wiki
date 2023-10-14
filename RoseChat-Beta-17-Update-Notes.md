@@ -2,7 +2,7 @@
   * Messages should now send a lot quicker, especially when using a large amount of hover/click events.
   * Thanks Nicole!
 
-* Added support for third-party discord plugins
+* Added support for third-party discord plugins.
   * Set `support-third-party-plugins` to true in RoseChat's `config.yml`
   * This allows other plugins, such as InteractiveChatDiscordAddon, to work properly.
   * This also allows Webhook sending from DiscordSRV.
