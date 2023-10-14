@@ -51,7 +51,7 @@ If a player's vault rank is `mod` then their prefix will be `&8[&dMod&8] &d`.<br
 More information about conditions can be found [here](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#custom-placeholdersyml).
 
 ### Example ###
-An example set of basic placeholders can be found below. These don't use condition and are simple to set up.<br>
+An example set of basic placeholders can be found below. These don't use conditions and are simple to set up.<br>
 ```yml
 prefix:
   text:
