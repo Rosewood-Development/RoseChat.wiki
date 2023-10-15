@@ -34,4 +34,7 @@
 * Added PlaceholderAPI placeholders for emojis.
   * Use `%rosechat_emoji_<id>%` to use the emoji!
 
+* Temporarily removed IridiumSkyblock support
+  * The majority of users are on IridumSkyblock 4.0+, where they no longer have an API. -_-
+
 * Several smaller fixes.
