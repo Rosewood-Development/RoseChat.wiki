@@ -306,6 +306,16 @@ discord:
       default: "My Footer"
     icon-url:
       default: "www.example.com"
+  fields:
+    # There can be as many fields as you want! Just change the id from `1` to anything!
+    1:
+      name: "Field"
+      value: "Value"
+      inline: true
+    2:
+      name: "Field 2"
+      value: "Value 2"
+      inline: true
 ```
 These are all the options used for a discord embed. One setting, either `title` or `description` must include the `{message}` placeholder, so that the message can be shown.
 Here is a basic example of an embed: <br/>
