@@ -29,7 +29,7 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 | /**chat sudo**    | Sends a message as another player, in a chat channel. | **rosechat.achat.sudo** |
 | /**chat info**    | Displays info about a chat channel. | **rosechat.chat.info** |
 | /**chat toggle**  | Disables seeing a channel. | **rosechat.chat.toggle.\<channel\>** |
-| /**chatcolor**    | Change your default chat color. | **rosechat.chatcolor** |
+| /**chatcolor**    | Change your default chat color. | **rosechat.chatcolor**<br/>**rosechat.chatcolor.others** |
 | /**mute**         | Mutes a player. | **rosechat.mute** |
 | /**unmute**       | Removes a player's mute. | **rosechat.unmute** |
 |                   | Stops the player from being able to be muted. | **rosechat.mute.bypass** |
@@ -46,11 +46,11 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 |                   | Allows managing groups that you do not own. <br/>For example, using `/group disband <group>` to delete a group that you do not own. | **rosechat.group.admin** |
 |                   | Limits the amount of group chats a player can be in. | **rosechat.groups.<#>** | 
 | /**gmsg**         | Sends a message in a group chat. | **rosechat.group.message** |
-| /**nickname**     | Change your own, or another players, nickname. | **rosechat.nickname** |
-| /**nickcolor**    | Change the color of your nickname.<br/>This uses the same permissions as nicknames. For example, **rosechat.color.nickname**| **rosechat.nickcolor** |
-|                   | Allows changing another player's nickname. | **rosechat.nickname.others** |
+| /**nickname**     | Change your own, or another players, nickname. | **rosechat.nickname**<br/>**rosechat.nickname.others** |
+| /**nickcolor**    | Change the color of your nickname.<br/>This uses the same permissions as nicknames. For example, **rosechat.color.nickname**| **rosechat.nickcolor**<br/>**rosechat.nickcolor.others** |
 |                   | Allows a player to edit their nickname. <br/>This is given to everyone by default.<br/>When negated, a player will only be able to add colors to their nickname.<br/>For example, `Lilac` could change to `&cLilac`, but not `Lilaaac`.| **rosechat.nickname.edit** |
 | /**ignore**       | Ignores messages from another player. <br/>/**ignore list** can be used to list the players that are ignored.| **rosechat.ignore** |
+| /**realname**     | Allows a viewing the realname of a player.               | **rosechat.realname**      |
 |                   | Required for players to click the delete message button. | **rosechat.deletemessage** |
 |                   | Allows players to delete messages sent from the server to the player. <br/> For example, `<player> has joined the server`. | **rosechat.deletemessages.client** |
 |                   | Allows players to delete their own messages. | **rosechat.deletemessages.self** |
@@ -81,6 +81,7 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 |                   | Allows using emojis in different locations. <br/> A specific emoji permission is also required. | **rosechat.emojis.channel.\<channel\>** <br/> **rosechat.emojis.group** <br/> **rosechat.emojis.message** <br/> **rosechat.emojis.nickname** |
 |                   | Allows using a specific emoji. <br/> Example Permission: `rosechat.emoji.rosewood`. | **rosechat.emoji.\<emoji\>** |
 |                   | Allows using a specific color in chat. <br/>Requires `use-per-color-permissions` in `config.yml` to be enabled. <br/>A full list of colors can be found here: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/ChatColor.html<br/> Example Permission: `rosechat.red.channel.global` | **rosechat.\<color\>.\<location\>** |
+|                   | Allows using the [item] replacement.                     | **rosechat.helditem.channel.\<channel\>**      |
 
 &nbsp;
 
