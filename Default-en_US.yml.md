@@ -117,7 +117,7 @@ command-chat-sudo-usage: '&e/chat sudo <player> <channel> <message>'
 command-chat-info-description: '&8 - &c/chat info &7- View information about a chat channel.'
 command-chat-info-usage: '&e/chat info <channel>'
 command-chat-info-title: '&7[&c%id% Info&7]'
-command-chat-info-format: '&7| &eDefault: &b%default% &7| &eMuted: &b%muted% &7| &eCommands: &c%commands% &7| &eWorlds: &a%worlds% &7| &eJoinable: &b%joinable% &7| &eDiscord: &b%discord% &7| &ePlayers: &b%players% &7| &eServers: &b%servers%'
+command-chat-info-format: '&7| &eDefault: &b%default% &7| &eMuted: &b%muted% &7| &eCommands: &c%commands% &7| &eWorlds: &a%worlds% &7| &eJoinable: &b%joinable% &7| &eDiscord: &b%discord% &7| &eMembers: &b%players% &7| &eServers: &b%servers%'
 command-chat-info-true: 'true'
 command-chat-info-false: 'false'
 command-chat-info-none: None
@@ -206,6 +206,13 @@ command-gc-info-usage: '&e/gc info <group>'
 command-gc-info-title: '&7[&b%group% &bInfo&7]'
 command-gc-info-format: '&eID: &b%id% &7| &eOwner: &b%owner% &7| &eMembers: &b%members%'
 
+# Group Chat List Command
+command-gc-list-description: '&8 - &b/gc list &7- View a list of all group chats.'
+command-gc-list-usage: '&e/gc list'
+command-gc-list-title: '&7[&bGroups&7]'
+command-gc-list-format: '&8- &8[%group%&8] &eID: &b%id%'
+command-gc-list-more: '&eUse &b/gc info <group> &efor more information.'
+
 # Group Chat Message Command
 command-gcm-description: '&8 - &d/gcm &7- Sends a message in a group chat.'
 command-gcm-usage: '&e/gcm <group> <message>'
@@ -213,12 +220,14 @@ command-gcm-enter-message: '&cPlease enter a message.'
 
 # Color Command
 command-color-description: '&8 - &d/color &7- Change your default chat color.'
-command-color-usage: '&e/color <color>'
+command-color-usage: '&e/color <color/player> [color/remove]'
 command-color-success: '&eYour new chat color is &f%color%&e.'
 command-color-invalid: '&eThis is not a valid color!'
 command-color-removed: '&eYour chat color has been removed.'
 command-color-gradient: Gradient
 command-color-rainbow: Rainbow
+command-color-others: '&eYou have set &b%player%&e''s chat color to &f%color%&e.'
+command-color-others-removed: '&eYou have removed &b%player%&e''s chat color.'
 
 # Mute Command
 command-mute-description: '&8 - &d/mute &7- Mute a player.'
@@ -232,10 +241,12 @@ command-mute-unmuted: '&eYou are no longer muted.'
 command-mute-second: second
 command-mute-minute: minute
 command-mute-hour: hour
+command-mute-day: day
 command-mute-month: month
 command-mute-year: year
 command-mute-seconds: seconds
 command-mute-minutes: minutes
+command-mute-days: days
 command-mute-hours: hours
 command-mute-months: months
 command-mute-years: years
@@ -268,19 +279,26 @@ command-ignore-list-separator: '&7, &e'
 command-debug-description: '&8 - &d/rc debug &7- Toggles debug mode.'
 command-debug-usage: '&e/rc debug'
 command-debug-on: '&eDebug mode is now &aon&e. Use &b/rc debug &eagain to save debug information.'
-command-debug-off: '&eDebug mode is now &coff&e. A new file has been saved in &bplugins/RoseChat/debug&e.'
+command-debug-off: '&eDebug mode is now &coff&e.'
 
 # Nick Color Command
 command-nickcolor-description: '&8 - &d/nickcolor &7- Change your nickname color.'
-command-nickcolor-usage: '&e/nickcolor <color>'
+command-nickcolor-usage: '&e/nickcolor <color/player> [color/remove]'
 command-nickcolor-success: '&eYour new nickname is: &f%name%&e.'
 command-nickcolor-invalid: '&eThis is not a valid color!'
 command-nickcolor-removed: '&eYour nickname color has been removed.'
+command-nickcolor-others: '&eYou have set &b%player%&e''s nickname to &f%name%&e.'
+command-nickcolor-others-removed: '&eYou have removed &b%player%&e''s nick color.'
 
 # Chat Toggle Command
 command-chat-toggle-description: '&8 - &c/chat toggle &7- Toggles seeing a channel.'
 command-chat-toggle-usage: '&e/chat toggle <channel>'
 command-chat-toggle-on: '&eYou will now see the &b%channel% &echannel.'
 command-chat-toggle-off: '&eYou will no longer see the &b%channel% &echannel.'
+
+# Realname Command
+command-realname-description: '&8 - &d/realname &7- View a player''s real name.'
+command-realname-usage: '&e/realname <player>'
+command-realname-success: '&e%name%&r&e''s real name is: &b%player%&e.'
 
 ```
