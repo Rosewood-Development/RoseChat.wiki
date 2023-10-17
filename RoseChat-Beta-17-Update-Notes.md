@@ -2,6 +2,9 @@
   * Messages should now send a lot quicker, especially when using a large amount of hover/click events.
   * Thanks Nicole!
 
+* Updated to Java 17
+  * If you wish to use this plugin on a 1.16.5 server (newer versions do not need this), you will need to use [Paper](https://papermc.io/) (or a fork of Paper), Java 17, and add the flag -DPaper.IgnoreJavaVersion=true to your server's startup parameters.
+
 * Added support for third-party discord plugins.
   * Set `support-third-party-plugins` to true in RoseChat's `config.yml`
   * This allows other plugins, such as InteractiveChatDiscordAddon, to work properly.
@@ -20,6 +23,11 @@
   * The permissions for these follow the same format as before.
     * `rosechat.replacements.<location>`, e.g. `rosechat.replacements.channel.global` for sending replacements in a specific location.
     * `rosechat.replacement.<replacement>` e.g. `rosechat.replacement.heart` for sending a specific replacement.
+  * You may need to recreate your replacements.yml file.
+
+* Reworked custom placeholders
+  * A new format is required for Hover and Click events to improve readability.
+  * You may need to recreate your custom-placeholders.yml file.
 
 * Added the `[item]` replacement.
   * Show your item in chat!
@@ -36,5 +44,8 @@
 
 * Temporarily removed IridiumSkyblock support
   * The majority of users are on IridumSkyblock 4.0+, where they no longer have an API. -_-
+
+* More API changes
+  * The [API page](https://github.com/Rosewood-Development/RoseChat/wiki/API-Getting-Started) will contain up to date information, but please be aware that the plugin is still in Beta, and API breaking changes may be made.
 
 * Several smaller fixes.
