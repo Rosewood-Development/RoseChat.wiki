@@ -2,6 +2,11 @@
 RoseChat offers support for various plugins to allow you to have the best experience while using it. If you want us to add more plugin compatibility, join our Discord (linked in the sidebar) and suggest it to us!
 
 ## Server Compatibility
+RoseChat is compatible with Spigot and any forks. We recommend using [Paper](https://papermc.io/) to run your server.  CraftBukkit servers will not be compatible with the plugin.
+
+We support Minecraft versions **1.16.5** and newer running **Java 17**.
+
+If you wish to use this plugin on a 1.16.5 server (newer versions do not need this), you will need to use [Paper](https://papermc.io/) (or a fork of Paper), Java 17, and add the flag `-DPaper.IgnoreJavaVersion=true` to your server's startup parameters.
 
 ## Plugin Compatibility
 RoseChat has compatibility added with the following plugins:
@@ -27,8 +32,9 @@ RoseChat has compatibility added with the following plugins:
   * Allows channels for partners.
 * KingdomsX
   * Allows channels for nation members, kingdom members, allies, truce players and enemies.
-* IridiumSkyblock
-  * Allows channels for island members, local players, and trusted members.
+* ~~IridiumSkyblock~~
+  * ~~Allows channels for island members, local players, and trusted members.~~
+  * This has been temporarily removed as the majority of users are using IridiumSkyblock 4.0, which does not have an API.
 * FactionsUUID
   * Allows channels for faction members, allies, mods, and truce players.
 * FabledSkyblock
