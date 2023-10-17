@@ -28,6 +28,9 @@
   * Tag players and play a sound when tagged
   * Add extra content to messages<br/>
 ![Player Tag](https://user-images.githubusercontent.com/46502463/158838219-721df534-b124-4707-adc9-c7333d3cdf69.png)
+* Display Items
+  * Display your held item in chat<br/>
+![image](https://github.com/Rosewood-Development/RoseChat/assets/46502463/b42f8df1-c15e-4a05-9a8c-107a2a06d7fa)
 * Moderation Tools
   * Spam filter with configurable sensitivity and messages<br/>
 ![Spam Filter](https://user-images.githubusercontent.com/46502463/158839526-0c12cc2c-acad-4bac-8b86-a338800de7fd.png)
