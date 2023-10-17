@@ -125,12 +125,6 @@ nickname-settings:
 # General Miscellaneous Settings
 chat-settings:
 
-  # Should chat preview be enabled for 1.19.1 and 1.19.2 servers?
-  # You will also need to set previews-chat=true in the server.properties file.
-  # Enabling this setting will disable message signing from clients due to technical limitations.
-  # Default: true
-  chat-preview: true
-
   # Should players be allowed to message other players on connected servers?
   # Requires BungeeCord
   # Default: true
@@ -170,43 +164,59 @@ chat-settings:
   # Default: 20
   worldguard-check-interval: 20
 
+  # Should players be allowed to join group channels, like normal channels?
+  # A player can use /gcmsg <channel> without a message to join the channel.
+  # Default: true
+  can-join-group-channels: true
+
 # Discord Settings
+# Requires DiscordSRV
 discord-settings:
+
+  # Should DiscordSRV support be enabled?
+  # Default: true
+  use-discord: true
 
   # Should a player's in-game name (nickname, displayname, or username) be used instead of the Discord name?
   # Will only work if a player links their accounts.
-  # Requires DiscordSRV
   # Default: true
   use-minecraft-ign-with-discord: true
 
   # Should messages sent in Discord be deleted when the same message is deleted in-game, and vice versa?
-  # Requires DiscordSRV, ProtocolLib
+  # Requires ProtocolLib
   # Default: true
   delete-discord-messages: true
 
+  # Should messages in-game be edited when the equivalent Discord message is edited?
+  # Default: true
+  edit-messages: true
+
   # Should messages sent in Discord require in-game permissions?
   # For example, when sending a message with color.
-  # Requires DiscordSRV
   # Default: true
   require-permissions: true
 
   # Should messages that are blocked by moderation settings (e.g. swears) be deleted when sent from Discord?
   # The require-permissions setting needs to be enabled for this to work.
-  # Requires DiscordSRV
   # Default: true
   delete-blocked-messages: true
 
   # Players can send messages with multiple lines when using DiscordSRV. This may spam the chat.
   # How many lines can a player send from discord? The rest will not be sent.
-  # Requires DiscordSRV
   # Default: 3
   message-limit: 3
 
   # Can players tag Discord members?
   # Players can use @<username> in messages to tag a member.
-  # Requires DiscordSRV
   # Default: true
   can-tag-members: true
+
+  # Should third-party plugins be supported?
+  # This should be enabled when using plugins that edit discord messages.
+  # For example, InteractiveChatDiscordAddon.
+  # Enabling this will disable the ability delete Discord message from in-game.
+  # Default: false
+  support-third-party-plugins: false
 
 # These are the the other chat formats in the plugin.
 chat-formats:
@@ -239,6 +249,10 @@ chat-formats:
   # Default: {spy-prefix}{channel-prefix}{player}{separator}{message}
   channel-spy: '{spy-prefix}{channel-prefix}{player}{separator}{message}'
 
+  # Should the delete button be added to the end of the chat message?
+  # Default: false
+  delete-client-message-suffix: false
+
   # The format of a button to delete messages sent from the server to a player.
   # Requires ProtocolLib
   # Default: {delete-message}
@@ -249,7 +263,7 @@ chat-formats:
   # Default: {delete-message}
   delete-own-message: '{delete-message}'
 
-  # The format of a the button to delete other players' messages.
+  # The format of a button to delete other players' messages.
   # Requires ProtocolLib
   # Default: {delete-message}
   delete-other-message: '{delete-message}'
@@ -268,6 +282,10 @@ chat-formats:
   # Requires DiscordSRV
   # Default: {from-discord}{discord-player}{separator}{message}
   discord-to-minecraft: '{from-discord}{discord-player}{separator}{message}'
+
+  # The ID of the replacement, found in replacements.yml, for held items in chat.
+  # Default: item
+  held-item-replacement: item
 
 # Discord Format Settings
 markdown-formats:
