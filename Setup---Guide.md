@@ -19,9 +19,8 @@ player:
       - "&7Username: &f%player_name%"
       - "&7Click to Message"
   click:
-    default:
-      action: SUGGEST_COMMAND
-      value: "/msg %player_name% "
+    action: SUGGEST_COMMAND
+    default: "/msg %player_name% "
 ```
 It is split into 3 parts. The `text` section is the text that is displayed in chat. The `hover` section is the text that is displayed when a player hovers over the text in chat. The `click` section is what happens when a player clicks the text in chat.<br>
 These sections can be edited, removed, or added if they do not exist.<br>
@@ -69,7 +68,6 @@ player:
       - "&7Click to Message"
   click:
     # Suggests a command when someone clicks on the player's nickname.
-    default:
-      action: SUGGEST_COMMAND
-      value: "/msg %player_name% "
+    action: SUGGEST_COMMAND
+    default: "/msg %player_name% "
 ```
