@@ -294,7 +294,7 @@ discord:
     url:
       default: "www.example.com"
     icon-url:
-      default: "www.example.com""
+      default: "www.example.com"
   image:
     url:
       default: "www.example.com"
