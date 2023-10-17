@@ -14,7 +14,7 @@
 #                     If the displayname does not exist, the name will be used.
 # These placeholders can be prefixed with "other_" to get the viewer rather than the sender.
 # For example, %other_player_name% gets the name of the viewer.
-# {message} - An internal placeholder that is reserved for sent messages.
+# {message} - An internal placeholder that is reserved for the player chat input.
 
 # The ID of the custom placeholder.
 prefix:
@@ -47,9 +47,8 @@ player:
       - "&7Click to Message"
   # This defines the click event for this custom placeholder. This is optional.
   click:
-    default:
-      action: SUGGEST_COMMAND
-      value: "/msg %player_name% "
+    action: SUGGEST_COMMAND
+    default: "/msg %player_name% "
 
 # This custom placeholder is the last one used before the {message} placeholder.
 # This means that the last color in this custom placeholder will be the default colour of the message.
@@ -67,9 +66,8 @@ message-sent:
       - "&eTo: &f%other_player_name%"
       - "&7Click to Reply"
   click:
-    default:
-      action: SUGGEST_COMMAND
-      value: "/r "
+    action: SUGGEST_COMMAND
+    default: "/r "
 
 message-received:
   text:
@@ -80,9 +78,12 @@ message-received:
       - "&eTo: &f%other_player_name%"
       - "&7Click to Reply"
   click:
-    default:
-      action: SUGGEST_COMMAND
-      value: "/r "
+    action: SUGGEST_COMMAND
+    default: "/r "
+
+console-message:
+  text:
+    default: "&8[&f%player_nickname% &6-> &e%other_player_nickname%&8] &f"
 
 # These custom placeholders are used in the group format.
 group-prefix:
@@ -93,15 +94,14 @@ group-prefix:
       - "&7Owner: &e:star: &7%group_owner%"
       - "&7Click to Message"
   click:
-    default:
-      action: SUGGEST_COMMAND
-      value: "/gcm %group% "
+    action: SUGGEST_COMMAND
+    default: "/gcm %group% "
 
 group-member-prefix:
   text:
     condition: "%group_owner%=%player_name%"
     default: ""
-    true: "&e:star: "
+    true: "&e:star: &7"
   hover:
     default:
       - "&7This person owns the group chat."
@@ -119,7 +119,7 @@ channel-prefix:
   text:
     condition: "%channel%"
     staff: "&8[&cStaff&8] &f"
-    local: "&8[&7&oLocal&8] &f"
+    local: "&8[&7Local&8] &f"
     skyblock: "&8[&aSkyblock&8] &f"
   hover:
     condition: "%channel%"
@@ -144,20 +144,18 @@ spy-players:
 # This custom placeholder only uses the %type% condition as permissions are checked internally.
 # The %id% placeholder is used for the id of the message being deleted.
 # The %type% placeholder is used for the type of message, server or client.
-# The %message% placeholder is used to define where the X should be shown, before or after the message.
 # The %channel% placeholder is used to choose which servers should also delete the message, when using BungeeCord.
 delete-message:
   text:
     condition: "%type%"
-    client: "&c&l✖ %message%"
-    server: "&4&l✖ %message%"
+    client: "&c&l✖ "
+    server: "&4&l✖ "
   hover:
     default:
       - "&7&oClick to Delete"
   click:
-    default:
-      action: RUN_COMMAND
-      value: "/delmsg %id% %channel%"
+    action: RUN_COMMAND
+    default: "/delmsg %id% %channel%"
 
 # This custom placeholder is used when a message is deleted.
 # This custom placeholder can be removed and no message will be shown when a message is deleted.
@@ -180,24 +178,15 @@ player-tag:
   text:
     default: "&e@%other_player_nickname%"
 
-bounce-tag:
+money:
   text:
-    default: "#FDFFFF%tagged%"
-
-hashtag:
-  text:
-    default: "&9#%tagged%"
-
-money-tag:
-  text:
-    default: "&a$%tagged%"
+    default: "&a$%group_1%"
   hover:
     default:
-      - "&7Click to pay &f%player_nickname% &a$%tagged%"
+      - "&7Click to pay &f%player_nickname% &a$%group_1%"
   click:
-    default:
-      action: SUGGEST_COMMAND
-      value: "/pay %player_name% %tagged%"
+    action: SUGGEST_COMMAND
+    default: "/pay %player_name% %group_1%"
 
 # This custom placeholder uses 1 character in the text.
 # This is because the tag has match-length enabled in the tags.yml file.
@@ -207,51 +196,40 @@ spoiler-tag:
     default: "&0⬛"
   hover:
     default:
-      - "%tagged%"
-
-# This custom placeholder uses a different action to allow the viewer to copy a message.
-copy-paste:
-  text:
-    default: "%tagged%"
-  hover:
-    default:
-      - "Click to Copy"
-  click:
-    default:
-      action: COPY_TO_CLIPBOARD
-      value: "%tagged%"
-
-staff-only:
-  text:
-    default: "&c⬛"
-  hover:
-    condition: "%player_has_permission_rosechat.staffonly%"
-    default: "&cYou do not have permission to view this!"
-    true: "%tagged%"
+      - "%group_1%"
 
 url:
   text:
-    default: "&9&n%message%"
+    default: "&9&n%group_1%"
   hover:
     default:
       - "&7Click to Open"
   click:
+    action: OPEN_URL
+    default: "%group_2%"
+
+# This placeholder allows an item to be shown in chat.
+# The %item_name% placeholder is used for the name of the item.
+# The %item% placeholder is used for the item itself.
+item:
+  text:
+    default: "&7» &e%item_name% &7«"
+  hover:
+    action: SHOW_ITEM
     default:
-      action: OPEN_URL
-      value: "%extra%"
+      - "%item%"
 
 # Discord placeholders:
 # %user_nickname% - The user's nickname.
 # %user_name% - The user's name.
 # %user_role% - The user's role.
 # %user_color% - The user's color.
-# %user_tag% - The user's tag.
 discord-player:
   text:
     default: "&8[%user_color%%user_role%&8] %user_color%%user_nickname%"
   hover:
     default:
-      - "&f%user_name%&8#%user_tag%"
+      - "&7Discord: &f%user_name%"
 
 # This is a unique custom placeholder.
 # These options will do nothing in-game, they are only for Discord.
@@ -270,7 +248,6 @@ discord-channel-link:
     default:
       - "&7Click to Open"
   click:
-    default:
-      action: OPEN_URL
-      value: "https://discord.com/channels/%server_id%/%channel_id%"
+    action: OPEN_URL
+    default: "https://discord.com/channels/%server_id%/%channel_id%"
 ```
