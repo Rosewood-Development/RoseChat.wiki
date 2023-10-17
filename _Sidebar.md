@@ -2,6 +2,7 @@
 * **[Home](https://github.com/Rosewood-Development/RoseChat/wiki)**
 * **[Installation](https://github.com/Rosewood-Development/RoseChat/wiki#download--installation)**
   * [Dependencies](https://github.com/Rosewood-Development/RoseChat/wiki#dependencies)
+* [Setup Guide](https://github.com/Rosewood-Development/RoseChat/wiki/Setup---Guide)
 * **[Commands & Permissions](https://github.com/Rosewood-Development/RoseChat/wiki/Commands-&-Permissions)**
   * [How do I use this?](https://github.com/Rosewood-Development/RoseChat/wiki/Commands-&-Permissions#how-do-i-use-this)
 * **[Configuration Files](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files)**
