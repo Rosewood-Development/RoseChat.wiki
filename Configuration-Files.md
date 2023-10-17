@@ -106,6 +106,8 @@ regex-example-url:
 ```
 The `is-regex` option allows the `text` value to be seen as regex, and replacements will be matched against it.
 
+### Prefixed Replacements
+
 ```yml
 spoiler:
   input:
@@ -133,6 +135,8 @@ player:
 Replacements can also have only a `prefix` option. This example will look for words starting with `@` and replace them with the output text.<br>
 The `stop` setting is a regex string, telling the plugin where to stop looking after it finds the prefix. This example searches for `@player` and stops when it finds punctuation or a space.<br>
 The output option `tag-online-players` highlights the player's name, and sends them a sound, specified in the `sound` option.
+
+### Inline Replacements
 
 ```yml
 url:
