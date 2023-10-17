@@ -51,43 +51,115 @@ The channels file is used to define your own custom chat channels that can be us
 
 Other options in channels.yml are related to specific plugins, these can be viewed [here](https://github.com/Rosewood-Development/RoseChat/wiki/Plugin-Support).
 
-## emojis.yml
-The emojis file is used to define custom emojis. With a [Resource Pack](https://github.com/Rosewood-Development/RoseChat/wiki/Resource-Packs) these can include custom images. This file is different to `replacements.yml` as it has a `font` option, which allows resource packs to handle what the emojis look like.
-
-### Emoji Options
-| Option        | Description | Example |
-| -             | -           | -       |
-| `text`        | This is the text that the player will type before being replaced with an emoji. This can be anything.| `text: :rosewood:`
-| `replacement` | This is what the text will be replaced with. This can be anything. <br/>When using a resource pack, this should be a unicode number. | `replacement: "🌹"` |
-| `hover`       | This is what will be shown when the player hovers over the emoji. This can be anything. <br/> This is optional. | `hover: &b&o:rosewood:` |
-| `font`        | This is the font that will be used for the emoji. You can ignore this if not using a resource pack. This is optional, all emojis will use the "default" font unless specified otherwise. | `font: emoji` |
-
 ## replacements.yml
-The replacements file is used for replacing messages with other content. This can be used for fun, or to filter a message. For example, the [default file](https://github.com/Rosewood-Development/RoseChat/wiki/Default-replacements.yml) replaces `<3` with `❤️`. These are similar to emojis, but do not have a `font` option. They have a `regex` option which can be used to match replacements easier.
+The replacements file is used for replacing messages with other content. This can be used for fun, or to filter a message. For example, the [default file](https://github.com/Rosewood-Development/RoseChat/wiki/Default-replacements.yml) replaces `<3` with `❤️`. These are extremely configurable, and allow for things like emojis and tags.
 
-### Replacement Options
-| Option        | Description | Example |
-| -             | -           | -       |
-| `text`        | This is the text that the player will type before being replaced with an emoji. This can be anything. <br/>If `regex` is true, this should be the regex to match with. | `text: :rosewood:`
-| `replacement` | This is what the text will be replaced with. This can be anything. | `replacement: "{url}"` |
-| `regex`       | This should be enabled if you want the replacement to match with regex. <br/>This is optional. | `regex: true` |
+A replacement must first start with an ID and has two sections, `input` which contains settings for inputting a replacement, and `output` which contains settings for the output of a replacement. These can be seen as what the player types and what the player sees.
 
-## tags.yml
-The tags file can be used to create tags; these can tag specific players or add extra detail to messages.
+This basic replacement replaces the input of `:example:` to `\uE000`, which will be an emoji.<br>
+The `is-emoji` setting allows the /toggleemoji command, and %rosechat_emoji% placeholder to work with this replacement.<br>
+These emojis can have icons when using a [Resource Pack](https://github.com/Rosewood-Development/RoseChat/wiki/Resource-Packs).
+```yml
+example:
+  input:
+    text: ':example:'
+    is-emoji: true
+  output:
+    text: "\uE000"
+```
 
-### Tag Options
-| Option        | Description | Example |
-| -             | -           | -       |
-| `prefix`      | The prefix used to start the tag. <br/>This means that the player will need to use this to start the tag, for example, in the player tag, @Player is used to tag players. `@` is the prefix. <br/> This is required. | `prefix: '@'` |
-| `suffix`      | This suffix is used to end the tag. This means that the player will need to use this to end the tag. For example, in the spoiler tag, \<spoiler\>message\</spoiler\>, `</spoiler>` is the suffix. | `suffix: </spoiler>` |
-| `tag-online-players` | If enabled, this will allow the tag to target players and replace names with nicknames. | `tag-online-players: true` |
-| `match-length`| If enabled, this allows the replacement to be the same length as the message sent. <br/>This is useful as it can replace a 3 letter long word with 3 of the same character. | `match-length: true` |
-| `sound`       | The sound that will be sent to the player who receives the tag. <br/>`tag-online-players` must be enabled. <br/>Valid sounds can be viewed [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html). | `sound: BLOCK_NOTE_BLOCK_PLING`
-| `format`      | This is used the same as formats described earlier. The tag is replaced with this format. <br/>This is required. | `format: {player-tag}` |
+There are many configuration options for replacements.
+```yml
+example:
+  input:
+    text: ':example:'
+    is-emoji: true
+  output:
+    text: "\uE000"
+    hover: '&b&o:rosewood:'
+```
+The `hover` option allows a replacement to be hovered over.<br>
+You can also use a custom placeholder here.
+```yml
+  output:
+    text: "{your-placeholder}"
+```
+<br>
+
+```yml
+rainbow:
+  input:
+    text: '&h'
+  output:
+    text: '<r:0.5>'
+    color-retention: true
+```
+The `color-retention` option allows the colour specified in the output text to continue along the message.
+
+```yml
+regex-example-url:
+  input:
+    text: '(?:http(?:s){0,1}://){0,1}[-a-zA-Z0-9@:%._\+~#=]{2,32}\.[a-zA-Z0-9()]{2,16}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&//=]*)'
+    is-regex: true
+  output:
+    text: '{url}'
+```
+The `is-regex` option allows the `text` value to be seen as regex, and replacements will be matched against it.
+
+```yml
+spoiler:
+  input:
+    prefix: '<spoiler>'
+    suffix: '</spoiler>'
+  output:
+    text: '{spoiler-tag}'
+    match-length: true
+```
+
+Replacements can also have `prefix` and `suffix`. This example will match this text: `<spoiler>Hello</spoiler>` and replace it with the custom placeholder `{spoiler-tag}`.<br>
+The `match-length` option is useful as the `{spoiler-tag}` setting contains one character, `match-length` will repeat this character 5 times as `Hello` has 5 characters.<br>
+`prefix` and `suffix` can also contain regex if `is-regex` is enabled.
+
+```yml
+player:
+  input:
+    prefix: '@'
+    stop: '[\p{P}\p{S}]'
+  output:
+    text: '{player-tag}'
+    tag-online-players: true
+    sound: BLOCK_NOTE_BLOCK_PLING
+```
+Replacements can also have only a `prefix` option. This example will look for words starting with `@` and replace them with the output text.<br>
+The `stop` setting is a regex string, telling the plugin where to stop looking after it finds the prefix. This example searches for `@player` and stops when it finds punctuation or a space.<br>
+The output option `tag-online-players` highlights the player's name, and sends them a sound, specified in the `sound` option.
+
+```yml
+url:
+  input:
+    prefix: '['
+    suffix: ']'
+    text: '(?:http(?:s){0,1}://){0,1}[-a-zA-Z0-9@:%._\+~#=]{2,32}\.[a-zA-Z0-9()]{2,16}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&//=]*)'
+    inline-prefix: '('
+    inline-suffix: ')'
+    is-inline-regex: true
+  output:
+    text: '{url}'
+```
+This replacement converts `[Click Here](www.example.com)` to `Click Here`, with the link `www.example.com`. <br>
+The `prefix` and `suffix` values define the prefix and suffix for the content, `Click Here`.<br>
+The `inline-prefix` and `inline-suffix` values define the prefix and suffix for the inline, `www.example.com`<br>
+These can be used without regex, and without the `text` value to allow players to create their own hoverable messages. For example, `[Hover Me!](Hello)`, when configured, will create a message saying "Hover Me", and the hover says "Hello".<br>
+
+Using a `text` value combined with `is-inline-regex`, allows the text between the `inline-prefix` and `inline-suffix` to be matched. This example matches against a URL.<br>
+You can also use `is-content-regex` to match text between the `prefix` and `suffix`.<br>
+
 
 ## custom-placeholders.yml
 The placeholders file is used to define placeholders that RoseChat uses. This is probably the most useful file. 
-It allows you to define different hover and click events based on different conditions. These can then be put together in a format to display that content to the players. The `{message}` placeholder is reserved for displaying messages, creating a placeholder called `message` will not do anything. 
+It allows you to define different hover and click events based on different conditions. These can then be put together in a format to display that content to the players. The `{message}` placeholder is reserved for displaying messages, creating a placeholder called `message` will not do anything. <br>
+
+A basic setup guide can be found [here](https://github.com/Rosewood-Development/RoseChat/wiki/Setup---Guide).<br>
 
 ### Creating a Placeholder
 A placeholder must first start with an ID, called `player` in this instance. This can be anything.
@@ -100,9 +172,8 @@ player:
       - "&7Username: &f%player_name%"
       - "&7Click to Message"
   click:
-    default:
-      action: SUGGEST_COMMAND
-      value: "/msg %player_name% "
+    action: SUGGEST_COMMAND
+    default: "/msg %player_name% "
 ```
 The `text` section tells the placeholder that text must be shown. This is required.<br/>
 `default` is required if no condition (explained below) is defined.<br/>
@@ -202,35 +273,38 @@ Multiple conditions can also work with boolean conditions, for example:
 
 ### Discord Embeds
 When using DiscordSRV, an embed can be used to display messages. By default, just a simple message is used.
-In order to use embeds, these options are used in the placeholder:
+In order to use embeds, these are all the available options that can be in the placeholder:
 ```yaml
 discord:
-  # The URL that is used for the title of the embed, this can be clicked on.
-  url:
-    default: "https://www.example.com"
-  # The title of the embed. In this instance, the player's name.
-  title: 
-    default: "%player_displayname%"
-  # The description of the embed. This is used to display the message.
+  title:
+    default: "Title"
   description:
-    default:  "{message}"
-  # Whether or not a timestamp should be shown.
+    default: "{message}"
+  color:
+    default: "#C0FFEE"
   timestamp:
     default: true
-  # The colour of the embed, this needs to be an integer and not a hex colour.
-  color: 
-    default: 12648430
-  # The image displayed along with the embed, this link gets the player's head.
+  author:
+    name:
+      default: "%player_displayname%"
+    url:
+      default: "www.example.com"
+    icon-url:
+      default: "www.example.com""
+  image:
+    url:
+      default: "www.example.com"
   thumbnail:
-    default: "https://cravatar.eu/helmavatar/%player_name%/32.png"
-  # The size of the thumbnail.
-  thumbnail-width:
-    default: 32
-  thumbnail-height:
-    default: 32
+    url:
+      default: "www.example.com"
+  footer:
+    text:
+      default: "My Footer"
+    icon-url:
+      default: "www.example.com"
 ```
 These are all the options used for a discord embed. One setting, either `title` or `description` must include the `{message}` placeholder, so that the message can be shown.
-These options create this: <br/>
+Here is a basic example of an embed: <br/>
 ![image](https://user-images.githubusercontent.com/46502463/192036368-55ec5548-7866-4281-aef6-608eb79d724e.png)
 
 
