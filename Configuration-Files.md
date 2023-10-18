@@ -104,7 +104,17 @@ regex-example-url:
   output:
     text: '{url}'
 ```
-The `is-regex` option allows the `text` value to be seen as regex, and replacements will be matched against it.
+The `is-regex` option allows the `text` value to be seen as regex, and replacements will be matched against it.<br>
+For replacements that use regex, there are placeholders for regex groups. These can be used in linked custom placeholders, or in the `text` option itself.<br>
+```yml
+spoiler-tag:
+  text:
+    default: "&0⬛"
+  hover:
+    default:
+      - "%group_1%"
+```
+This custom placeholder uses `%group_1%` to get the text inside the spoiler tags. These can also be used in inline replacements.<br>
 
 ### Prefixed Replacements
 
