@@ -21,7 +21,7 @@ BaseComponent[] parse(RosePlayer sender, RosePlayerviewer, String message, Messa
 ```
 
 #### RosePlayer
-The [RosePlayer](https://github.com/Rosewood-Development/RoseChat/blob/master/src/main/java/dev/rosewood/rosechat/message/RosePlayer.java) object is used by RoseChat to give more information to a Player object. When you need to use a RoseSender, you can just create a `new RosePlayer()`. This object has a few different constructors, but passing a Player object through is the most common.
+The [RosePlayer](https://github.com/Rosewood-Development/RoseChat/blob/master/src/main/java/dev/rosewood/rosechat/message/RosePlayer.java) object is used by RoseChat to give more information to a Player object. When you need to use a RosePlayer, you can just create a `new RosePlayer()`. This object has a few different constructors, but passing a Player object through is the most common.
 
 This is an example of how to use these together, for parsing a message when the player joins.
 ```java
@@ -29,9 +29,9 @@ This is an example of how to use these together, for parsing a message when the 
 public void onPlayerJoin(PlayerJoinEvent event) {
     RoseChatAPI rosechat = RoseChatAPI.getInstance();
     Player player = event.getPlayer();
-    RoseSender roseSender = new RoseSender(player);
+    RosePlayer rosePlayer = new RosePlayer(player);
 
-    BaseComponent[] message = rosechat.parse(roseSender, roseSender, "<r:0.5>Hi %player_name% &r:rosewood:");
+    BaseComponent[] message = rosechat.parse(rosePlayer, rosePlayer, "<r:0.5>Hi %player_name% &r:rosewood:");
     Bukkit.spigot().broadcast(message);
 }
 ```
