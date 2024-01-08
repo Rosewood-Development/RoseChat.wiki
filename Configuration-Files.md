@@ -46,6 +46,7 @@ The channels file is used to define your own custom chat channels that can be us
 | `keep-format-over-bungee` | This allows this channel's format to be sent over bungee servers. This is very useful when you have placeholders for a specific player on one server, and need them on the second server. <br/>Requires BungeeCord. | `keep-format-over-bungee: true` |
 | `override-commands` | This allows another plugin's commands to be overriden, so chat messages can be sent via RoseChat instead. For example, overriding the command `island chat` will allow players to use `/island chat` to talk in this channel. | `override-commands: ` <br> `  - 'island chat'`
 | `shout-commands` | This allows a player to use a prefix in their message to send that message to another channel. For example, `!hello` could send `hello` to the global channel. | `shout-commands: ` <br> `  - ! ` |
+| `shout-format` | This allows using a different chat format for when a shout command is used. | `shout-format: {shout-prefix}{player}{separator}{message}`|
 | `join-conditions` | This allows you to specify conditions for a player to be able to join the channel. | `join-conditions: ` <br> `  - "%playerpoints_points%>100"` |
 | `receive-conditions` | This allows you to specify conditions for a player to be able to receive messages in the channel. | `receive-conditions: ` <br> `  - "%playerpoints_points%>100"` | | 
 
