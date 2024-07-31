@@ -34,7 +34,7 @@ The channels file is used to define your own custom chat channels that can be us
 | Option      | Description | Example |
 | -           | -           | -       |
 | `default`   | This sets the channel as the default channel. <br/> Players will be placed into this channel when they first join the server. <br/> There can only be one default channel. | `default: true`
-| `format`    | The format of the channel. <br/> The format is the same as formats in config.yml, and uses placeholders defined in the custom-placeholders.yml file. | `format: '{prefix}{player}{separator}{message}'`
+| `formats`    | The different formats used by the channel. <br/>Uses placeholders defined in the custom-placeholders.yml file. If no format is defined, the default channel's format will be used. | `formats:`<br/>`    chat: '{prefix}{player}{separator}{message}'`
 | `commands`   | This creates command aliases for the channel. Players can then use that command to join the channel. | `commands:` <br> `  - staff` |
 | `radius`    | The radius defines the distance that chat messages can be read from. If two players are over `radius` blocks away from each other, they will not be able to read the others' message. | `radius: 200` |
 | `worlds`     | The worlds that the player has to be in to send and receive messages. | `worlds:` <br>`  - skyblock`
@@ -46,11 +46,30 @@ The channels file is used to define your own custom chat channels that can be us
 | `keep-format-over-bungee` | This allows this channel's format to be sent over bungee servers. This is very useful when you have placeholders for a specific player on one server, and need them on the second server. <br/>Requires BungeeCord. | `keep-format-over-bungee: true` |
 | `override-commands` | This allows another plugin's commands to be overriden, so chat messages can be sent via RoseChat instead. For example, overriding the command `island chat` will allow players to use `/island chat` to talk in this channel. | `override-commands: ` <br> `  - 'island chat'`
 | `shout-commands` | This allows a player to use a prefix in their message to send that message to another channel. For example, `!hello` could send `hello` to the global channel. | `shout-commands: ` <br> `  - ! ` |
-| `shout-format` | This allows using a different chat format for when a shout command is used. | `shout-format: {shout-prefix}{player}{separator}{message}`|
 | `join-conditions` | This allows you to specify conditions for a player to be able to join the channel. | `join-conditions: ` <br> `  - "%playerpoints_points%>100"` |
 | `receive-conditions` | This allows you to specify conditions for a player to be able to receive messages in the channel. | `receive-conditions: ` <br> `  - "%playerpoints_points%>100"` | | 
 
 Other options in channels.yml are related to specific plugins, these can be viewed [here](https://github.com/Rosewood-Development/RoseChat/wiki/Plugin-Support).
+
+### Formats
+Each channel can have several different formats used in different places.
+The default `global` channel has the following formats:
+```yml
+  formats:
+    chat: '{prefix}{player}{separator}{message}'
+    minecraft-to-discord: '{discord}'
+    discord-to-minecraft: '{from-discord}{discord-player}{separator}{message}'
+    shout: '&8[&3SHOUT&8]&f {prefix}{player}{separator}{message}'
+    broadcast: '&8[&cBroadcast&8]&f {message}'
+    join-message: "&eWelcome to the &bGlobal Channel&e!"
+```
+
+The `chat` format is used when a player sends a message in the channel.<br/>
+The `minecraft-to-discord` format is used when a message in the channel is sent to Discord. Requires DiscordSRV.<br/>
+The `discord-to-minecraft` format is used when a message is sent from Discord to the channel. Requires DiscordSRV.<br/>
+The `shout` format is used with the `shout-commands` setting, and a message is shouted.<br/>
+The `broadcast` format is used when a message is sent the channel from `/broadcast`.<br/>
+The `join-message` format is the message sent to a player when they join the channel.<br/>
 
 ## replacements.yml
 The replacements file is used for replacing messages with other content. This can be used for fun, or to filter a message. For example, the [default file](https://github.com/Rosewood-Development/RoseChat/wiki/Default-replacements.yml) replaces `<3` with `❤️`. These are extremely configurable, and allow for things like emojis and tags.
