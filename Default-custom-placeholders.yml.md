@@ -51,7 +51,7 @@ player:
     default: "/msg %player_name% "
 
 # This custom placeholder is the last one used before the {message} placeholder.
-# This means that the last color in this custom placeholder will be the default colour of the message.
+# This means that the last color in this custom placeholder will be the default color of the message.
 separator:
   text:
     default: " &e» &f"
@@ -171,6 +171,14 @@ deleted-message:
     true:
       - "%original%"
 
+edited:
+  text:
+    default: " &8(edited)"
+  hover:
+    condition: "%player_has_permission_rosechat.editedmessages.see%"
+    true:
+      - "%original%"
+
 # These custom placeholders are used for tags.
 # The %tagged% placeholder is used for the thing that was tagged.
 # The 'other_player' is the player who was tagged.
@@ -194,6 +202,13 @@ money:
 spoiler-tag:
   text:
     default: "&0⬛"
+  hover:
+    default:
+      - "%group_1%"
+
+hover-tag:
+  text:
+    default: "%group_2%"
   hover:
     default:
       - "%group_1%"
@@ -231,12 +246,6 @@ discord-player:
     default:
       - "&7Discord: &f%user_name%"
 
-# This is a unique custom placeholder.
-# These options will do nothing in-game, they are only for Discord.
-discord:
-  text:
-    default: "{channel-prefix}{prefix}{player}{separator}{message}"
-
 from-discord:
   text:
     default: "&dDiscord &7| "
@@ -250,4 +259,10 @@ discord-channel-link:
   click:
     action: OPEN_URL
     default: "https://discord.com/channels/%server_id%/%channel_id%"
+
+# This is a unique custom placeholder.
+# These options will do nothing in-game, they are only for Discord.
+discord:
+  text:
+    default: "{channel-prefix}{prefix}{player}{separator}{message}"
 ```
