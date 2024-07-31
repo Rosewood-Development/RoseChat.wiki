@@ -29,6 +29,7 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 | /**chat sudo**    | Sends a message as another player, in a chat channel. | **rosechat.chat.sudo** |
 | /**chat info**    | Displays info about a chat channel. | **rosechat.chat.info** |
 | /**chat toggle**  | Disables seeing a channel. | **rosechat.chat.toggle.\<channel\>** |
+| /**chat slowmode**| Enables slow mode for a channel. | **rosechat.chat.slowmode** |
 | /**chatcolor**    | Change your default chat color. | **rosechat.chatcolor**<br/>**rosechat.chatcolor.others** |
 | /**mute**         | Mutes a player. | **rosechat.mute** |
 | /**unmute**       | Removes a player's mute. | **rosechat.unmute** |
