@@ -33,7 +33,7 @@ moderation-settings:
   # Default: true
   warn-on-caps-sent: true
 
-  # Should the plugin check for players sending multiple of the same, or similar, messages?
+  # Should the plugin check for players send multiple of the same, or similar, message?
   # Default: true
   spam-checking-enabled: true
 
@@ -84,7 +84,7 @@ moderation-settings:
   blocked-swears:
     - bitch
 
-  # Should the plugin send a warning message (defined in the locale file) when a player sends a message with a blocked swear word?
+  # Should the plugin send a warning message (defined in the locale file) when a player sends a message with a blocked wear word?
   # Default: true
   warn-on-blocked-swear-sent: true
 
@@ -94,6 +94,11 @@ moderation-settings:
   swear-replacements:
     - fuck:f***
     - ass:butt
+
+  # Should deleting messages be enabled?
+  # Requires ProtocolLib
+  # Default: true
+  enable-deleting-messages: true
 
 # Nickname Settings
 nickname-settings:
@@ -117,13 +122,32 @@ nickname-settings:
 
   # Should player display names be updated every time the player sends a message?
   # When disabled, display names will only be updated when the player uses /nick.
-  # This allows other plugins to get the display name at the time that the player last sent a message,
-  # rather than when they set their nickname.
+  # This allows other plugins to get the display name at the time that the player last sent a message, rather than when they set their nickname
   # Default: true
   update-display-names-on-chat: true
 
+  # Should the player list (tab) be updated when a player changes their nickname?
+  # Default: true
+  update-player-list: true
+
+  # Should multiple players be allowed to use the same nickname?
+  # Default: true
+  allow-duplicate-names: true
+
 # General Miscellaneous Settings
 chat-settings:
+
+  # The event priority for the chat listener.
+  # This may need to be changed if another plugin does something with chat.
+  # Valid Options: LOWEST, LOW, NORMAL, HIGH, HIGHEST
+  # Default: LOW
+  chat-event-priority: LOW
+
+  # The event priority for adding the delete button to messages.
+  # This may need to be changed if another plugin also uses ProtocolLib to edit messages.
+  # Valid Options: LOWEST, LOW, NORMAL, HIGH, HIGHEST
+  # Default: NORMAL
+  packet-event-priority: NORMAL
 
   # Should players be allowed to message other players on connected servers?
   # Requires BungeeCord
@@ -138,17 +162,16 @@ chat-settings:
   # The sound that will be sent to a player when they receive a message.
   # Players can individually disable this in-game with /togglesound.
   # Valid sounds can be found at: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html
-  # Set to 'none' for no sound.
+  # Set to 'none' to disable.
   # Default: BLOCK_NOTE_BLOCK_PLING
   message-sound: BLOCK_NOTE_BLOCK_PLING
 
   # Should players be allowed to use markdown formatting in-game?
-  # For example, using **text** to bold something.
+  # For example, using **text** to make text bold.
   # Default: true
   use-markdown-formatting-in-game: true
 
-  # Which colors are being used by core shaders?
-  # When a player uses one of these colors, RoseChat will shift the color slightly (#FFFFFE -> #FFFFFD) to avoid the shader being used without permission.
+  # When a player uses one of these colors, RoseChat will shift the color slightly (#FFFFFE -> #FFFFFD) to avoid the shader being used without permission
   core-shader-colors:
     - '#FFFFFE'
 
@@ -164,10 +187,19 @@ chat-settings:
   # Default: 20
   worldguard-check-interval: 20
 
-  # Should players be allowed to join group channels, like normal channels?
-  # A player can use /gcmsg <channel> without a message to join the channel.
+  # Should players be allowed to join group channels like normal channels?
+  # A player can use '/gcmsg <channel>' without a message to join the channel.
   # Default: true
   can-join-group-channels: true
+
+  # Should group channels be accessible using /channel instead of /gcm?
+  # The can-join-group-channels setting will not take affect.
+  # Default: true
+  add-group-channels-to-channel-list: true
+
+  # Should color codes be removed if a player attempts to send colors without having permission?
+  # Default: false
+  remove-color-codes: false
 
 # Discord Settings
 # Requires DiscordSRV
@@ -177,8 +209,8 @@ discord-settings:
   # Default: true
   use-discord: true
 
-  # Should a player's in-game name (nickname, displayname, or username) be used instead of the Discord name?
-  # Will only work if a player links their accounts.
+  # Should a player's in-game name (nickname, display name, or username) be used instead of the Discord name?
+  # This will only work if a player has linked their accounts.
   # Default: true
   use-minecraft-ign-with-discord: true
 
@@ -187,7 +219,7 @@ discord-settings:
   # Default: true
   delete-discord-messages: true
 
-  # Should messages in-game be edited when the equivalent Discord message is edited?
+  # Should messages in-game be edited when the same message is edited in Discord?
   # Default: true
   edit-messages: true
 
@@ -201,8 +233,8 @@ discord-settings:
   # Default: true
   delete-blocked-messages: true
 
-  # Players can send messages with multiple lines when using DiscordSRV. This may spam the chat.
-  # How many lines can a player send from discord? The rest will not be sent.
+  # Players can send multiple lines when using DiscordSRV. This may spam the chat.
+  # How many lines can a player send from Discord? The rest will not be sent.
   # Default: 3
   message-limit: 3
 
@@ -212,13 +244,14 @@ discord-settings:
   can-tag-members: true
 
   # Should third-party plugins be supported?
-  # This should be enabled when using plugins that edit discord messages.
+  # This should be enabled when using plugins that edit Discord messages.
   # For example, InteractiveChatDiscordAddon.
-  # Enabling this will disable the ability delete Discord message from in-game.
+  # This must be enabled if you want to use Webhooks with DiscordSRV.
+  # Enabling this will disable the ability to delete Discord messages from in-game.
   # Default: false
   support-third-party-plugins: false
 
-# These are the the other chat formats in the plugin.
+# These are the other chat formats in the plugin.
 chat-formats:
 
   # The format of a /message sent to another player.
@@ -249,16 +282,16 @@ chat-formats:
   # Default: {spy-prefix}{channel-prefix}{player}{separator}{message}
   channel-spy: '{spy-prefix}{channel-prefix}{player}{separator}{message}'
 
-  # Should the delete button be added to the end of the chat message?
+  # Should the delete button be added to the end of the client message?
   # Default: false
-  delete-client-message-suffix: false
+  delete-message-suffix: false
 
   # The format of a button to delete messages sent from the server to a player.
   # Requires ProtocolLib
   # Default: {delete-message}
   delete-client-message: '{delete-message}'
 
-  # The format of a button to delete a player's own messages.
+  # The format of a button to delete a player's own message.
   # Requires ProtocolLib
   # Default: {delete-message}
   delete-own-message: '{delete-message}'
@@ -273,28 +306,22 @@ chat-formats:
   # Default: {deleted-message}
   deleted-message: '{deleted-message}'
 
-  # The format of a message that was sent to discord.
-  # Requires DiscordSRV
-  # Default: {discord}
-  minecraft-to-discord: '{discord}'
-
-  # The format of a message that was sent from discord.
-  # Requires DiscordSRV
-  # Default: {from-discord}{discord-player}{separator}{message}
-  discord-to-minecraft: '{from-discord}{discord-player}{separator}{message}'
-
   # The ID of the replacement, found in replacements.yml, for held items in chat.
   # Default: item
   held-item-replacement: item
 
-# Discord Format Settings
+  # The format of an edited discord message.
+  # Default: {edited}
+  edited-discord-message: '{edited}'
+
+# Markdown Format Settings
 markdown-formats:
 
   # Default: &l%message%&L
   bold: '&l%message%&L'
 
-  # Default: &n%message%&N
-  underline: '&n%message%&N'
+  # Default: &n%message&N
+  underline: '&n%message&N'
 
   # Default: &m%message%&M
   strikethrough: '&m%message%&M'
@@ -317,7 +344,6 @@ markdown-formats:
   # Default: {url}
   url: '{url}'
 
-  # Requires DiscordSRV
   # Default: {discord-channel-link}
   channel-link: '{discord-channel-link}'
 
@@ -330,8 +356,8 @@ mysql-settings:
   enabled: false
 
   # MySQL Database Hostname
-  # Default: 
-  hostname: ''
+  # Default: 127.0.0.1
+  hostname: 127.0.0.1
 
   # MySQL Database Port
   # Default: 3306
@@ -357,5 +383,4 @@ mysql-settings:
   # The number of connections to make to the database
   # Default: 3
   connection-pool-size: 3
-
 ```
