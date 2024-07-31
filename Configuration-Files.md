@@ -134,7 +134,7 @@ spoiler-tag:
     default:
       - "%group_1%"
 ```
-This custom placeholder uses `%group_1%` to get the text inside the spoiler tags. These can also be used in inline replacements.<br>
+This replacement uses `%group_1%` to get the text inside the spoiler tags. These can also be used in inline replacements.<br>
 
 ### Prefixed Replacements
 
@@ -187,6 +187,27 @@ These can be used without regex, and without the `text` value to allow players t
 
 Using a `text` value combined with `is-inline-regex`, allows the text between the `inline-prefix` and `inline-suffix` to be matched. This example matches against a URL.<br>
 You can also use `is-content-regex` to match text between the `prefix` and `suffix`.<br>
+
+The `discord-output` option, requiring DiscordSRV, allows the output to be different if sent to Discord.
+```yml
+example:
+  input:
+    text: ':example:'
+  output:
+    text: "\uE000"
+    discord-output: ":smile:"
+```
+
+By default, the permission to use a replacement is `rosechat.replacement.<id>`. The player also needs `rosechat.replacements.<location>` to send replacements in a specific location.<br>
+This can be changed using the `permission` option:
+```yml
+example:
+  input:
+    text: ':example:'
+    permission: 'your.permission'
+  output:
+    text: "\uE000"
+```
 
 ## colors.yml
 The colors file serves as an extra space to add replacements that are specifically custom colours. These have `color-retention` enabled by default.
