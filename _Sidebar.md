@@ -9,6 +9,7 @@
   * [config.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#configyml)
   * [channels.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#channelsyml)
   * [replacements.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#replacementsyml)
+  * [colors.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#colorsyml)
   * [custom-placeholders.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#custom-placeholdersyml)
 * **[Features](https://github.com/Rosewood-Development/RoseChat/wiki/Features)**
   * [Chat Features](https://github.com/Rosewood-Development/RoseChat/wiki/Features#chat-features)
