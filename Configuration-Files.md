@@ -169,6 +169,21 @@ These can be used without regex, and without the `text` value to allow players t
 Using a `text` value combined with `is-inline-regex`, allows the text between the `inline-prefix` and `inline-suffix` to be matched. This example matches against a URL.<br>
 You can also use `is-content-regex` to match text between the `prefix` and `suffix`.<br>
 
+## colors.yml
+The colors file serves as an extra space to add replacements that are specifically custom colours. These have `color-retention` enabled by default.
+By default, this file allows players used to MiniMessage formats to use colors in RoseChat.
+
+This is an example of a basic color.
+```yml
+red:
+  input:
+    text: "<red>"
+    has-closing-tag: true
+  output:
+    text: "&c"
+```
+
+The format is the same as a replacement, the player can type `<red>` and it is replaced by the `&c` color code. The `has-closing-tag` option allows the plugin to automatically create a closing tag version of the replacement. This means that the above color will also be available by typing `<red>your text</red>`, allowing for non-colored text the be placed outside of the tags.
 
 ## custom-placeholders.yml
 The placeholders file is used to define placeholders that RoseChat uses. This is probably the most useful file. 
