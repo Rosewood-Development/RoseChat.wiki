@@ -58,13 +58,13 @@ The replacements file is used for replacing messages with other content. This ca
 A replacement must first start with an ID and has two sections, `input` which contains settings for inputting a replacement, and `output` which contains settings for the output of a replacement. These can be seen as what the player types and what the player sees.
 
 This basic replacement replaces the input of `:example:` to `\uE000`, which will be an emoji.<br>
-The `is-emoji` setting allows the /toggleemoji command, and %rosechat_emoji% placeholder to work with this replacement.<br>
+The `can-toggle` setting allows the /toggleemoji command to be used, this allows players to not format specific replacements, like not converting `<3` to `❤️`.<br>
 These emojis can have icons when using a [Resource Pack](https://github.com/Rosewood-Development/RoseChat/wiki/Resource-Packs).
 ```yml
 example:
   input:
     text: ':example:'
-    is-emoji: true
+    can-toggle: true
   output:
     text: "\uE000"
 ```
