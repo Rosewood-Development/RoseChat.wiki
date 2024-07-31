@@ -25,3 +25,4 @@ There are many different uses for PlaceholderAPI in RoseChat. The first is using
 | %rosechat_group_\<group\>_owner%       | The owner of the given group chat.                                             |
 | %rosechat_group_\<group\>_name%        | The name of the given group chat, unformatted.                                 |
 | %rosechat_placeholder_\<placeholder\>% | The value of the given placeholder, parsed with the given player, unformatted. |
+| %rosechat_last_message_\<channel\>%    | The last message sent in a channel that has slowmode enabled.<br/>This can be used with or without a player. Using this placeholder will remove the message from the slowmode queue. |
