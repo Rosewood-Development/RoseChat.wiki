@@ -9,8 +9,7 @@ star:
   # The text that the player will type.
   input:
     text: ':star:'
-    # Setting this allows the emoji to be parsed to discord, and allows /toggleemoji to work with it.
-    is-emoji: true
+    can-toggle: true
   # The replacement, ":star:" will turn into "✸" when sent.
   output:
     text: '✸'
@@ -19,7 +18,7 @@ star:
 rosewood:
   input:
     text: ':rosewood:'
-    is-emoji: true
+    can-toggle: true
   output:
     text: "\uE000"
     # When the replacement is hovered over, this text will be shown.
@@ -28,7 +27,7 @@ rosewood:
 heart:
   input:
     text: '<3'
-    is-emoji: true
+    can-toggle: true
   output:
     text: "\u2764"
 
@@ -101,4 +100,18 @@ url:
     is-inline-regex: true
   output:
     text: '{url}'
+
+hover-tag:
+  input:
+    text: "<hover:(.*)>(.*)</hover>"
+    is-regex: true
+  output:
+    text: '{hover-tag}'
+
+hover:
+  input:
+    text: "<hover:(.*)>(.*)"
+    is-regex: true
+  output:
+    text: '{hover-tag}'
 ```
