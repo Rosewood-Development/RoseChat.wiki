@@ -52,6 +52,7 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 | /**nickcolor**    | Change the color of your nickname.<br/>This uses the same permissions as nicknames. For example, **rosechat.color.nickname**| **rosechat.nickcolor**<br/>**rosechat.nickcolor.others** |
 |                   | Allows a player to edit their nickname. <br/>This is given to everyone by default.<br/>When negated, a player will only be able to add colors to their nickname.<br/>For example, `Lilac` could change to `&cLilac`, but not `Lilaaac`.| **rosechat.nickname.edit** |
 | /**ignore**       | Ignores messages from another player. <br/>/**ignorelist** can be used to list the players that are ignored.| **rosechat.ignore** |
+|                   | Stops other players from being able to ignore this player. | **rosechat.ignore.bypass** |
 | /**realname**     | Allows a viewing the realname of a player.               | **rosechat.realname**      |
 | /**broadcast**    | Broadcasts a message to the server or specific channel. Placeholders can be freely used in broadcasts. | **rosechat.broadcast** |
 |                   | Required for players to click the delete message button. | **rosechat.deletemessage** |
