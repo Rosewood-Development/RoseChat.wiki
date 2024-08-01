@@ -232,3 +232,13 @@ conditional:
 ```
 Join conditions can be treated like 'send' conditions when the channel is visible-anywhere.<br>
 This can allow for channels that player's can read, but can't send messages to.
+
+### Other Plugins
+Some plugins have features that allow them to interact with chat, such as using the chat to enter custom values.<br>
+Other plugins, like InteractiveChat, may heavily alter aspects of chat.<br>
+
+In both of these instances, the `config.yml` setting `chat-event-priority` can be edited to allow different plugins to run before or after RoseChat. This make take a few attempts to find the correct priority.<br>
+The `lowest` priority happens first, so if you want a plugin to cancel chat input, you should set that plugin's chat priority to `lowest` and RoseChat to a higher value.<br>
+
+The `packet-event-priority` setting works similarly, but is most effectve when another plugin directly edits a chat message, as the delete message button may not be added correctly.
+
