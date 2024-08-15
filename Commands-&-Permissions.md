@@ -55,6 +55,8 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 |                   | Stops other players from being able to ignore this player. | **rosechat.ignore.bypass** |
 | /**realname**     | Allows a viewing the realname of a player.               | **rosechat.realname**      |
 | /**broadcast**    | Broadcasts a message to the server or specific channel. Placeholders can be freely used in broadcasts. | **rosechat.broadcast** |
+| /**emoji**        | Allows users to view and test their emojis by sending a message to themselves. | **rosechat.emoji** |
+| /**ping**         | Replies back to a player with what they sent, including emojis, replacements, and placeholders. | **rosechat.ping** |
 |                   | Required for players to click the delete message button. | **rosechat.deletemessage** |
 |                   | Allows players to delete messages sent from the server to the player. <br/> For example, `<player> has joined the server`. | **rosechat.deletemessages.client** |
 |                   | Allows players to delete their own messages. | **rosechat.deletemessages.self** |
