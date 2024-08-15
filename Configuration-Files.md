@@ -55,6 +55,7 @@ Other options in channels.yml are related to specific plugins, these can be view
 Each channel can have several different formats used in different places.
 The default `global` channel has the following formats:
 ```yml
+global:
   formats:
     chat: '{prefix}{player}{separator}{message}'
     minecraft-to-discord: '{discord}'
