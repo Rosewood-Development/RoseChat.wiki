@@ -6,9 +6,9 @@ There are many different uses for PlaceholderAPI in RoseChat. The first is using
 | -                                      | -                                                                              |
 | %rosechat_chat_color%                  | The current chat color that the player is using (e.g. &c) .                    |
 | %rosechat_name%                        | The player's effective name. The nickname if set, or display name, then falls back to the username if neither could be found.             |
-| %rosechat_name%                        | The player's effective name, without color. |
+| %rosechat_name_stripped%                        | The player's effective name, without color. |
 | %rosechat_nickname%                    | The nickname that the player has, unformatted (e.g. <r:0.3>Lilac).             |
-| %rosechat_nickname%                    | The nickname that the player has, without color.            |
+| %rosechat_nickname_stripped%                    | The nickname that the player has, without color.            |
 | %rosechat_current_channel%             | The current channel that the player is in.                                     |
 | %rosechat_is_muted%                    | Whether or not the player is muted.                                            |
 | %rosechat_mute_time%                   | The amount of time left in a player's mute, in seconds.                        |
