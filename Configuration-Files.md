@@ -63,6 +63,10 @@ global:
     shout: '&8[&3SHOUT&8]&f {prefix}{player}{separator}{message}'
     broadcast: '&8[&cBroadcast&8]&f {message}'
     join-message: "&eWelcome to the &bGlobal Channel&e!"
+
+  # The rest of the channel settings should be placed below.
+  default: true
+  visible-anywhere: true
 ```
 
 The `chat` format is used when a player sends a message in the channel.<br/>
