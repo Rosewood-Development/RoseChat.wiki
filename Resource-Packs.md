@@ -28,18 +28,30 @@ A file called `default.json` needs to be created, the name of this file will be 
 
 As this is a json file, it may be easier to use a Json Validator such as [JSONLint](https://jsonlint.com/) to make sure your file is formatted correctly.
 
-At first, you should copy this into the file. This tells Minecraft what will be providing the font.
+At first, you should copy this into the file. This tells Minecraft what will be providing the font.<br>
+This example displays multiple emojis so you can see how multiple are created.
 ```json
 {
-	"providers": [{
-		"type": "bitmap",
-		"file": "rosechat:rosewood.png",
-		"ascent": 8,
-		"height": 8,
-		"chars": [
-			"\uE000"
-		]
-	}]
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "emoji:rosewood.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\uE000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "emoji:smile.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\uE001"
+      ]
+    }
+  ]
 }
 ```
 The `type` tells Minecraft that the font uses bitmap images. This means you can use one image per character.
