@@ -111,12 +111,14 @@ Custom shaders are a _very_ complex topic, which requires knowledge of GLSL shad
 There's not much information related to text shaders, but [this guide](https://github.com/Vekhove/Minecraft-Text-Shaders/wiki) may help you create them.
 
 Once you have shaders, displaying them in chat is simple.
-You will need to create a custom [tag](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#tagsyml), similar to this:
+You will need to create a custom [replacement](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#replacementsyml), similar to this:
 ```yaml
 bounce:
-  prefix: '<bounce>'
-  suffix: '</bounce>'
-  format: '{bounce}'
+  input:
+    prefix: '<bounce>'
+    suffix: '</bounce>'
+  output:
+    text: '{bounce}'
 ```
 As this uses a format, a [custom placeholder](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#custom-placeholdersyml) is also needed, similar to this:
 ```yaml
