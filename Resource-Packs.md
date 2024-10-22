@@ -93,10 +93,10 @@ After adding `{prefix}` to a format, this will display the emoji wherever you de
 
 ![An admin prefix](https://user-images.githubusercontent.com/46502463/158439477-535887a3-f6c7-4b70-98c4-d505f6ba8f5e.png)
 
-#### Compatibility with ItemsAdder
-While using ItemsAdder, RoseChat emojis may not work as ItemsAdder creates the resource pack and overwrites the characters.
-It is recommended to use ItemsAdder for these emojis and prefixes as they can be used in multiple places and is easier to set up.
-However, if you want to keep using RoseChat emojis, the simplest way is to change the replacement and `chars` unicode character. For example, if the character is `\uE000`, changing it to `\uE100` should resolve the issue (if you have more ItemsAdder emojis/guis, you may need to increase the number to something higher).
+#### Compatibility with other plugins (ItemsAdder, Oraxen, etc.)
+While using these plugins, RoseChat emojis may not work as these plugins create the resource pack and overwrite the characters.
+It is recommended to use the other plugin for these emojis and prefixes as they can be used in multiple places and is easier to set up.
+However, if you want to keep using RoseChat emojis, the simplest way is to change the replacement and `chars` unicode character. For example, if the character is `\uE000`, changing it to `\uE100` should resolve the issue (if you have more emojis/guis in the other plugin, you may need to increase the number to something higher).
 
 ### Shaders
 This, is an example of a shader:
