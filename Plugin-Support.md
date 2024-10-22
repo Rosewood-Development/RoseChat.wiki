@@ -8,7 +8,8 @@ Other channel options, such as world and local channels, are supported with thes
 # The ID of the channel.
 island:
   # The format for the channel.
-  format: "{island-prefix}{player}{separator}{message}"
+  formats: 
+    chat: "{island-prefix}{player}{separator}{message}"
   # This option specifies the plugin that this channel supports.
   plugin: BentoBox
   # This option allows you to create several channels for different ranges of players.
@@ -26,7 +27,8 @@ Players will be automatically kicked from channels when they leave, or are kicke
 # The ID of the channel.
 island:
   # The format for the channel.
-  format: "{island-prefix}{player}{separator}{message}"
+  formats:
+    chat: "{island-prefix}{player}{separator}{message}"
   # This option specifies the plugin that this channel supports.
   plugin: FabledSkyblock
   # This option allows you to create several channels for different ranges of players.
@@ -43,7 +45,8 @@ Players will be automatically kicked from channels when they leave, or are kicke
 # The ID of the channel.
 faction:
   # The format for the channel.
-  format: "{prefix}{player}{separator}{message}"
+  formats:
+    chat: "{prefix}{player}{separator}{message}"
   # This option specifies the plugin that this channel supports.
   plugin: FactionsUUID
   # This option allows you to create several channels for different ranges of players.
@@ -62,7 +65,8 @@ Players will be automatically kicked from channels when they leave, or are kicke
 # The ID of the channel.
 island:
   # The format for the channel.
-  format: "{island-prefix}{player}{separator}{message}"
+  formats:
+    chat: "{island-prefix}{player}{separator}{message}"
   # This option specifies the plugin that this channel supports.
   plugin: IridiumSkyblock
   # This option allows you to create several channels for different ranges of players.
@@ -80,7 +84,8 @@ Players will be automatically kicked from channels when they leave, or are kicke
 # The ID of the channel.
 kingdom:
   # The format for the channel.
-  format: "{prefix}{player}{separator}{message}"
+  formats:
+    chat: "{prefix}{player}{separator}{message}"
   # This option specifies the plugin that this channel supports.
   plugin: KingdomsX
   # This option allows you to create several channels for different ranges of players.
@@ -100,7 +105,8 @@ Players will be automatically kicked from channels when they leave, or are kicke
 # The ID of the channel.
 mm:
   # The format for the channel.
-  format: "{prefix}{player}{separator}{message}"
+  formats:
+    chat: "{prefix}{player}{separator}{message}"
   # This option specifies the plugin that this channel supports.
   plugin: MarriageMaster
   # If this is enabled, when a player gets married, they will automatically move into this channel.
@@ -113,7 +119,8 @@ Players will be automatically kicked from channels when they divorce.
 # The ID of the channel.
 party:
   # The format for the channel.
-  format: "{prefix}{player}{separator}{message}"
+  formats:
+    chat: "{prefix}{player}{separator}{message}"
   # This option specifies the plugin that this channel supports.
   plugin: mcMMO
   # If this is enabled, when a player joins a party they will automatically move into this channel.
@@ -126,7 +133,8 @@ Players will be automatically kicked from channels when they leave, or are kicke
 # The ID of the channel.
 clan:
   # The format for the channel.
-  format: "{prefix}{player}{separator}{message}"
+  formats:
+    chat: "{prefix}{player}{separator}{message}"
   # This option specifies the plugin that this channel supports.
   plugin: SimpleClans
   # This option allows you to create several channels for different ranges of players.
@@ -143,7 +151,8 @@ Players will be automatically kicked from channels when they leave, or are kicke
 # The ID of the channel.
 island:
   # The format for the channel.
-  format: "{island-prefix}{player}{separator}{message}"
+  formats:
+    chat: "{island-prefix}{player}{separator}{message}"
   # This option specifies the plugin that this channel supports.
   plugin: SuperiorSkyblock2
   # This option allows you to create several channels for different ranges of players.
@@ -161,7 +170,8 @@ Players will be automatically kicked from channels when they leave, or are kicke
 # The ID of the channel.
 town:
   # The format for the channel.
-  format: "{prefix}{player}{separator}{message}"
+  formats:
+    chat: "{prefix}{player}{separator}{message}"
   # This option specifies the plugin that this channel supports.
   plugin: Towny
   # This option allows you to create several channels for different ranges of players.
@@ -175,12 +185,25 @@ town:
 ```
 Players will be automatically kicked from channels when they leave, or are kicked, from their town.
 
+### HuskTowns
+```yaml
+  # The format for the channel.
+  formats:
+    chat: "{prefix}{player}{separator}{message}"
+  # This option specifies the plugin that this channel supports.
+  plugin: HuskTowns
+  # If this is enabled, when a player joins a town they will automatically move into this channel.
+  auto-join: true
+```
+Players will be automatically kicked from channels when they leave, or are kicked, from their town.
+
 ### WorldGuard
 ```yaml
 # The ID of the channel.
 region:
   # The format for the channel.
-  format: "{prefix}{player}{separator}{message}"
+  formats:
+    chat: "{prefix}{player}{separator}{message}"
   # This option specifies the plugin that this channel supports.
   plugin: WorldGuard
   # This is a list of regions that players can receive messages in.
@@ -199,7 +222,8 @@ region:
 # The ID of the channel.
 region:
   # The format for the channel.
-  format: "{prefix}{player}{separator}{message}"
+  formats:
+    chat: "{prefix}{player}{separator}{message}"
   # This option specifies the plugin that this channel supports.
   plugin: WorldGuard
   # This is a list of regions that players can **not** receive messages in.
@@ -222,7 +246,8 @@ These work the similarly to [custom placeholder conditions](https://github.com/R
 
 ```yaml
 conditional:
-  format: "{player}{separator}{message}"
+  formats:
+    chat: "{player}{separator}{message}"
   # This join condition makes it so only players who have over 1000 points can join the channel.
   join-conditions:
     - "%playerpoints_points%>1000"
