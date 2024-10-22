@@ -22,9 +22,9 @@ Note: The maximum size for these is 256x256.
 Then, navigate back to your `assets` folder. Enter the `minecraft` folder, or create it if it does not exist. 
 Enter the `font` folder, or create it if it does not exist.
 
-A file called `default.json` needs to be created, the name of this file will be the name of the font. This is also the name used for the font in RoseChat's `emojis.yml`. I recommend sticking to `default.json` as it is the most convenient.
+A file called `default.json` needs to be created, the name of this file will be the name of the font. This is also the name used for the font in RoseChat's `replacements.yml`. I recommend sticking to `default.json` as it is the most convenient.
 
-![The emoji.json file in the font folder](https://user-images.githubusercontent.com/46502463/200878963-7dd6a5eb-ebf5-492d-bd36-a30c59971fdb.png)
+![The default.json file in the font folder](https://user-images.githubusercontent.com/46502463/200878963-7dd6a5eb-ebf5-492d-bd36-a30c59971fdb.png)
 
 As this is a json file, it may be easier to use a Json Validator such as [JSONLint](https://jsonlint.com/) to make sure your file is formatted correctly.
 
@@ -67,20 +67,22 @@ The `chars` are the unicode numbers of the character to use. Every instance of t
 When using this in RoseChat, defining the font is easy and won't cause any issues. However, if you intend to use the resource pack elsewhere, or decide to edit the "default" font, you should be careful of which characters you use. This is because players who speak different languages may have some of their characters changed. We recommend using characters from the [Private Use Area](https://www.fileformat.info/info/unicode/block/private_use_area/index.htm) section of unicode. These are characters from \uE000 to \uF8FF, specifically reserved to be used like this.
 
 The final step is to tell RoseChat to use this character.
-In [emojis.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#emojisyml), you can just provide the font and character as a replacement. For example:
+In [replacements.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#replacementsyml), you can optionally provide a `font` option if the font differs from `default`. For example:
 
 ```yaml
 rosewood:
-  text: ':rosewood:'
-  replacement: "\uE000"
-  hover: '&b&o:rosewood:'
+  input:
+    text: ':rosewood:'
+  output:
+    replacement: "\uE000"
+    hover: '&b&o:rosewood:'
 ```
 This tells RoseChat to replace all instances of `:rosewood:` with the \uE000 character and the `emoji` font. This character will have been changed by the resource pack and therefore should show the image in-game, like this:
 
 ![The result](https://user-images.githubusercontent.com/46502463/158437722-a13ac2d0-48ed-42ab-9a6c-298a228be4b8.png)
 
 #### Using Emojis as Prefixes
-To use an emoji as a prefix, you must follow the steps above and create a new emoji in `emojis.yml`. Once this is done, you can use [custom-placeholders.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#custom-placeholdersyml) to tell the plugin where the emoji should be seen. For example:
+To use a replacement as a prefix, you must follow the steps above and create a new replacement in `replacements.yml`. Once this is done, you can use [custom-placeholders.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#custom-placeholdersyml) to tell the plugin where the emoji should be seen. For example:
 
 ```yaml
 prefix:
