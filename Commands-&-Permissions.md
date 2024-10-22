@@ -86,6 +86,7 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 |                   | Allows using a specific emoji. <br/> Example Permission: `rosechat.emoji.rosewood`. | **rosechat.emoji.\<emoji\>** |
 |                   | Allows using a specific color in chat. <br/>Requires `use-per-color-permissions` in `config.yml` to be enabled. <br/>A full list of colors can be found here: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/ChatColor.html<br/> Example Permissions:<br> `rosechat.red.channel.global` - Allows using red in the global channel.<br>`rosechat.red.chatcolor` - Allows using /chatcolor &c<br>`rosechat.color.channel.global` - Allows using colours in the global channel.<br>`rosechat.color.chatcolor` - Allows using colours in /chatcolor. | **rosechat.\<color\>.\<location\>** |
 |                   | Allows using the [item] replacement.                     | **rosechat.helditem.channel.\<channel\>**      |
+|                   | Allows seeing messages sent by players that were blocked by the plugin.<br>For example, messages containing blocked words. | **rosechat.seeblocked** |
 
 &nbsp;
 
