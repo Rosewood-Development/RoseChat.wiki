@@ -41,6 +41,8 @@ RoseChat has compatibility added with the following plugins:
   * Allows channels for island members and local players.
 * BentoBox
   * Allows channels for island members, local players, and coop members.
+* HuskTowns
+  * Allows channels for town members.
 
 ## Other Compatibility
 Our plugins are compatible with languages other than English, because they are completely translatable! Every message within the plugin is included in a language file and can be edited.
