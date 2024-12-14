@@ -165,7 +165,7 @@ player:
   output:
     text: '{player-tag}'
     tag-online-players: true
-    sound: BLOCK_NOTE_BLOCK_PLING
+    sound: minecraft:block.note_block.pling
 ```
 Replacements can also have only a `prefix` option. This example will look for words starting with `@` and replace them with the output text.<br>
 The `stop` setting is a regex string, telling the plugin where to stop looking after it finds the prefix. This example searches for `@player` and stops when it finds punctuation or a space.<br>
