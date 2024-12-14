@@ -8,8 +8,8 @@ This page contains all of the commands and permissions for RoseChat.  Scroll pas
 | /**rc**           | Shows the current plugin version and the plugin author. The permission for the base command is given by default and can only be revoked. | **rosechat.basecommand** |
 | /**rc help**      | Displays a list of the plugin's commands. |  |
 | /**rc reload**    | Reloads all of the plugin's files and applies any saved changes made to them. | **rosechat.reload** |
-| /**msg**          | Sends a message to another player. | **rosechat.message** |
-| /**r**            | Replies to a message sent from another player. | **rosechat.reply** |
+| /**msg**          | Sends a message to another player.<br>This permission is given by default. | **rosechat.message** |
+| /**r**            | Replies to a message sent from another player.<br>This permission is given by default. | **rosechat.reply** |
 | /**socialspy**    | Allows a player to see private messages. | **rosechat.spy**
 |                   | Allows a player to spy on messages sent with /msg. | **rosechat.spy.message** |
 |                   | Allows a player to spy on messages sent in a channel. | **rosechat.spy.channel** |
