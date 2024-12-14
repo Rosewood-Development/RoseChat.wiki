@@ -3,11 +3,11 @@ RoseChat can be tricky to set up at times, so this short guide will explain how 
 The most important files are the [channels.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#channelsyml) and [custom-placeholders.yml](https://github.com/Rosewood-Development/RoseChat/wiki/Configuration-Files#custom-placeholdersyml) files.
 
 The channels.yml file defines the different channels that players can chat in. You can edit, remove, and add your own channels to this file.<br>
-The `format` option defines the format of the channel. Different channels can have different formats.<br>
+The `formats` section defines the formats of the channel. Different channels can have different formats.<br>
 
 The default `global` channel has this format: `{prefix}{player}{separator}{message}`.<br>
-This format would show up in chat like `[Staff] Lilac » Your chat message`.<br>
-Each word surrounded by brackets is a **custom placeholder**. You can edit these placeholders in the `custom-placeholders.yml` file.<br>
+This format would show up in chat like `[Admin] Lilac » Your chat message`.<br>
+Each word surrounded by curly brackets is a **custom placeholder**. You can edit these placeholders in the `custom-placeholders.yml` file.<br>
 
 The default `player` placeholder looks like this:
 ```yml
