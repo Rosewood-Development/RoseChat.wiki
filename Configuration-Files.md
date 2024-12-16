@@ -137,9 +137,11 @@ spoiler-tag:
     default: "&0⬛"
   hover:
     default:
-      - "%group_1%"
+      - "%input_1%"
 ```
-This replacement uses `%group_1%` to get the text inside the spoiler tags. These can also be used in inline replacements.<br>
+This replacement uses `%input_1%` to get the text inside the spoiler tags. These can also be used in inline replacements.<br>
+The `input` placeholder allows grabbing a regex group while also checking a player's permission. Using `%group_1%` would return the first group and also parse the message without checking permissions, applying colours even if the player does not have permission to use colours in chat.
+
 
 ### Prefixed Replacements
 
